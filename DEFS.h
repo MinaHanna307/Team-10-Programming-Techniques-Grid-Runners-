@@ -4,7 +4,7 @@
 #include "CMUgraphicsLib\CMUgraphics.h"
 
 // Global constants and action definitions for GridRunners Phase 1
-//TODO
+//TODO 
 enum ActionType // Supported user actions
 {
 	// [1] Actions of Design Mode
