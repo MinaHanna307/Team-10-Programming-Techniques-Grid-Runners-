@@ -21,18 +21,25 @@ CellPosition::CellPosition (int cellNum)
 	(*this) = GetCellPositionFromNum(cellNum);
 }
 
-//TODO
+//TODO  
 bool CellPosition::SetVCell(int v) 
 {
-	return true;
+	if (v <= 8 && v >= 0) {
+		vCell = v;
+		return true;
+	}
+	return false;
 	
 }
 
-//TODO
+//TODO 
 bool CellPosition::SetHCell(int h) 
 {
-	return true;
-	
+	if (h <= 10 && h >= 0) {
+		hCell = h;
+		return true;
+	}
+	return false;
 }
 
 int CellPosition::VCell() const 
@@ -45,9 +52,10 @@ int CellPosition::HCell() const
 	return hCell;
 }
 
-//TODO
+//TODO 
 bool CellPosition::IsValidCell() const 
 {
+	
 	return true;
 }
 
@@ -56,22 +64,36 @@ int CellPosition::GetCellNum() const
 	return GetCellNumFromPosition(*this);
 }
 
-//TODO
+//TODO 
 int CellPosition::GetCellNumFromPosition(const CellPosition & cellPosition)
 {
-	int x=0;
+	int vc = cellPosition.VCell();
+	int hc = cellPosition.HCell();
+
+	int x = 11 * (8 - vc) + hc + 1;
+
 	return x;
 }
 
-//TODO
+//TODO 
 CellPosition CellPosition::GetCellPositionFromNum(int cellNum)
 {
-	CellPosition cellPos(0, 0);
-	return cellPos;
+	if (cellNum >= 1 && cellNum <= 99) {
+		CellPosition cellPos(0, 0);
+		int h = cellNum % 11 - 1;
+		int v = 8 - ((cellNum - cellNum % 11) / 11);
+		return cellPos;
+	}
 }
 
-//TODO
+//TODO 
 void CellPosition::AddCellNum (int addedNum)
 {
-	
+	if (addedNum <= 6 && addedNum >= 1) {
+		int np = GetCellNum() + addedNum;
+		CellPosition cpnew = GetCellPositionFromNum(np);
+		hCell = cpnew.HCell();
+		vCell = cpnew.VCell();
+	}
+
 }
