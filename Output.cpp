@@ -64,31 +64,31 @@ Input* Output::CreateInput() const
 }
 
 //TODO 
-int Output::GetCellStartX(const CellPosition & cellPos) const
+int Output::GetCellStartX(const CellPosition & cellPos) const//Calculate cells most left x
 {
 	int x=(cellPos.HCell()*UI.CellWidth) + UI.wx;
 	return x;
 }
 
 //TODO  
-int Output::GetCellStartY(const CellPosition & cellPos) const
+int Output::GetCellStartY(const CellPosition & cellPos) const 
 {
-	int y= (cellPos.VCell() * UI.CellHeight) +UI.wy+UI.ToolBarHeight;
+	int y= (cellPos.VCell() * UI.CellHeight) +UI.wy+UI.ToolBarHeight; //Calculate cells upper y
 	return y;
 }
 
 //TODO 
 void Output::DrawCardNumber(const CellPosition & cellPos, int cardNum) const
 {
-	int w = 0; int h = 0;
-	int cellNum = cellPos.GetCellNum();
-	pWind->GetIntegerSize(w, h, cellNum);
+	// int w = 0; int h = 0;
+	// int cellNum = cellPos.GetCellNum();  //I don't think they make a diffrence-Osama
+	// pWind->GetIntegerSize(w, h, cellNum);
 	int x = GetCellStartX(cellPos);
 	int y = GetCellStartY(cellPos);
-	pWind->DrawRectangle(x, y, x + UI.CellWidth, y + UI.CellHeight);
-	pWind->SetPen(UI.CardNumColor);
-	pWind->SetFont(UI.CardNumFont, PLAIN, MODERN, "Poppins");
-	pWind->DrawInteger(x + (UI.CellWidth / 2), y + (UI.CellHeight / 4), cardNum);
+	pWind->DrawRectangle(x, y, x + UI.CellWidth, y + UI.CellHeight);//Fill the card cell with the color
+	pWind->SetPen(UI.CardNumColor);//Number's color
+	pWind->SetFont(UI.CardNumFont, PLAIN, MODERN, "Poppins");//Number's font
+	pWind->DrawInteger(x + (UI.CellWidth / 2), y + (UI.CellHeight / 4), cardNum);//Drawing the number in the middle of the cell
 	
 }
 
@@ -126,7 +126,7 @@ void Output::CreateDesignModeToolBar() const
 
 	string MenuItemImages[DESIGN_ITM_COUNT];
 	
-	MenuItemImages[ITM_EXIT] = "images\\Menu_Exit.jpg";
+	MenuItemImages[ITM_EXIT] = "images\\Menu_Exit.jpg";//Adding every Image to the array
 	MenuItemImages[ITM_CARD] = "images\\Menu_Card.jpg";
 	MenuItemImages[ITM_ELEVATOR] = "images\\Menu_Elevator.jpg";
 	MenuItemImages[ITM_SWITCH_TO_PLAY_MODE] = "images\\Menu_SwitchToGame.jpg";
@@ -143,11 +143,11 @@ void Output::CreatePlayModeToolBar() const
 
 	string MenuItemImages[PLAY_ITM_COUNT];
 	
-	MenuItemImages[ITM_SWITCH_TO_DESIGN_MODE] = "images\\Menu_SwitchToGrid.jpg";
+	MenuItemImages[ITM_SWITCH_TO_DESIGN_MODE] = "images\\Menu_SwitchToGrid.jpg"; //Add every image to the array
 	MenuItemImages[ITM_DICE] = "images\\Menu_Dice.jpg";
 
 	for(int i = 0; i < PLAY_ITM_COUNT; i++)
-		pWind->DrawImage(MenuItemImages[i], i * UI.MenuItemWidth, 0, UI.MenuItemWidth, UI.ToolBarHeight);
+		pWind->DrawImage(MenuItemImages[i], i * UI.MenuItemWidth, 0, UI.MenuItemWidth, UI.ToolBarHeight); 
 }
 
 void Output::PrintMessage(string msg) const	
@@ -200,16 +200,19 @@ void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playe
 	int x = GetCellStartX(cellPos);
 	int y = GetCellStartY(cellPos);
 
-	pWind->DrawCircle(x+playerNum*10+30, y+UI.CellWidth/2, 1);
+	pWind->DrawCircle(x+playerNum*10+30, y+UI.CellHeight/2, 7); //Draw players with 10 pixels diffrencce 
 
 }
 
 //TODO DrawElevator using an image 
 void Output::DrawElevator(const CellPosition & elevCell) const
 {
-	int x = GetCellStartX(elevCell);
-	int y = GetCellStartY(elevCell);
-	pWind->DrawImage("images\\Menu_Elevator.jpg", x, y,UI.CellWidth,UI.CellHeight);
+	int y = elevCell.VCell(); //Get the the row of the cell
+	if (y < 8 && y > 0 ) {    //Elevator can't be on row 0 and 8
+	int sx = GetCellStartX(elevCell);  //The cell's x and y
+	int sy= GetCellStartY(elevCell);
+	pWind->DrawImage("images\\Menu_Elevator.jpg", sx, sy, UI.CellWidth, UI.CellHeight);
+	}
 }
 
 Output::~Output()
