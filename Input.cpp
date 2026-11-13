@@ -46,7 +46,7 @@ int Input::GetInteger(Output *pO) const
 	}
 }
 
-//TODO
+//TODO 
 ActionType Input::GetUserAction() const
 {	
 	//Complete the function
@@ -60,11 +60,15 @@ ActionType Input::GetUserAction() const
 		if ( y >= 0 && y < UI.ToolBarHeight)
 		{	
 			int ClickedItemOrder = (x / UI.MenuItemWidth);
-
+			
+			//if (ClickedItemOrder >= DESIGN_ITM_COUNT) return EMPTY;
+			
 			switch (ClickedItemOrder)
 			{
 			
 			case ITM_EXIT: return EXIT;
+			case ITM_ELEVATOR: return ADD_ELEVATOR;
+			case ITM_CARD: return ADD_CARD;
 			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;			
 			default: return EMPTY;
 			}
@@ -80,22 +84,39 @@ ActionType Input::GetUserAction() const
 	// Play Mode UI Handling
 	else	
 	{
-		
+		if (y >= 0 && y < UI.ToolBarHeight) {
 
-		
+			int ClickedArea = x / UI.MenuItemWidth;
+			switch (ClickedArea) {
+			
+			case ITM_SWITCH_TO_DESIGN_MODE: return TO_DESIGN_MODE;
+			case ITM_DICE:return ROLL_DICE;
+			default: return EMPTY;
+			}
+		}
+		if ((y >= UI.ToolBarHeight) && (y < UI.height - UI.StatusBarHeight))
+		{
+			return GRID_AREA;
+		}
 		return STATUS;
 	}	
 }
 
-//TODO
+//TODO 
 CellPosition Input::GetCellClicked() const
 {
 	int x, y;
 	pWind->WaitMouseClick(x, y);
 
 	CellPosition cellPos;
-
 	//Complete the function
+	
+	cellPos.SetHCell(x / UI.CellWidth);
+	if ((y >= UI.ToolBarHeight) && (y < UI.height - UI.StatusBarHeight)) {
+		
+		cellPos.SetVCell( (y-UI.ToolBarHeight) / UI.CellHeight); 
+	
+	}
 
 	return cellPos;
 }
