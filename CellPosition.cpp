@@ -67,10 +67,10 @@ int CellPosition::GetCellNum() const
 //TODO 
 int CellPosition::GetCellNumFromPosition(const CellPosition & cellPosition)
 {
-	int vc = cellPosition.VCell();
-	int hc = cellPosition.HCell();
+	int vc = cellPosition.VCell(); //Get the row
+	int hc = cellPosition.HCell(); //Get the column
 
-	int x = 11 * (8 - vc) + hc + 1;
+	int x = 11 * (8 - vc) + hc + 1; //Calculate cell number
 
 	return x;
 }
@@ -80,8 +80,10 @@ CellPosition CellPosition::GetCellPositionFromNum(int cellNum)
 {
 	if (cellNum >= 1 && cellNum <= 99) {
 		CellPosition cellPos(0, 0);
-		int h = cellNum % 11 - 1;
-		int v = 8 - ((cellNum - cellNum % 11) / 11);
+		int h = cellNum % 11 - 1; //Calculate the column
+		int v = 8 - ((cellNum - cellNum % 11) / 11); //Calculate the row
+		cellPos.SetHCell(h);
+		cellPos.SetVCell(v);
 		return cellPos;
 	}
 }
