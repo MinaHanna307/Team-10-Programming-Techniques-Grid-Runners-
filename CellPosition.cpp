@@ -83,7 +83,7 @@ CellPosition CellPosition::GetCellPositionFromNum(int cellNum)
 		int h = cellNum % 11 - 1; //Calculate the column
 		int v = 8 - ((cellNum - cellNum % 11) / 11); //Calculate the row
 		cellPos.SetHCell((h==-1)? 10:h);
-		cellPos.SetVCell((v==-1)? (9-cellnum/11):v);
+		cellPos.SetVCell((cellNum%11==0)? (9-cellNum/11):v);
 		return cellPos;
 	}
 }
