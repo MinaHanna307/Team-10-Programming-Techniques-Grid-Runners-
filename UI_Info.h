@@ -22,7 +22,8 @@ enum DESIGN_MODE_ITEMS // Items of Design Mode
 	
 	ITM_EXIT,              // Exit Application
 	ITM_SWITCH_TO_PLAY_MODE,
-
+	ITM_ELEVATOR,
+	ITM_CARD,
 	DESIGN_ITM_COUNT	// Number of items in Design Mode
 };
 
@@ -31,7 +32,7 @@ enum PLAY_MODE_ITEMS // Items of Play Mode
 {
 	
 	ITM_SWITCH_TO_DESIGN_MODE,
-
+	ITM_DICE,
 	PLAY_ITM_COUNT		// Number of items in Play Mode
 };
 
