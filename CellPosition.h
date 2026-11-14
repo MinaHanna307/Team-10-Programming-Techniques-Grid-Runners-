@@ -23,6 +23,7 @@ public:
 	int HCell() const; // Getter for hCell
 
 	bool IsValidCell() const; // Validates current position
+	static bool IsValidCellNum(int cellNum); // Validates cell number
 
 	int GetCellNum() const;   // Returns cell number (1 to 99)
 

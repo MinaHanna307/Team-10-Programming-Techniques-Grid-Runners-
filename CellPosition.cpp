@@ -9,8 +9,7 @@ CellPosition::CellPosition ()
 
 CellPosition::CellPosition (int v, int h)
 { 
-	vCell = -1; 
-	hCell = -1; 
+	CellPosition();
 
 	SetVCell(v);
 	SetHCell(h);
@@ -53,10 +52,20 @@ int CellPosition::HCell() const
 }
 
 //TODO 
-bool CellPosition::IsValidCell() const 
+bool CellPosition::IsValidCell() const // Validates if the cell is within the grid
 {
-	
-	return true;
+	int hcell = this->HCell(); // gets the column
+	int vcell = this->VCell(); // gets the row
+	if (hcell >= 0 && hcell < NumHorizontalCells && vcell >= 0 && vcell < NumVerticalCells)
+		return true;
+	return false;
+}
+
+bool CellPosition::IsValidCellNum(int cellNum) // Validates if the cell number is valid
+{
+	if (cellNum >= 1 && cellNum <= 99)
+		return true;
+	return false;
 }
 
 int CellPosition::GetCellNum() const
@@ -78,7 +87,7 @@ int CellPosition::GetCellNumFromPosition(const CellPosition & cellPosition)
 //TODO 
 CellPosition CellPosition::GetCellPositionFromNum(int cellNum)
 {
-	if (cellNum >= 1 && cellNum <= 99) {
+	if (IsValidCellNum(cellNum)) {
 		CellPosition cellPos(0, 0);
 		int h = cellNum % 11 - 1; //Calculate the column 
 		int v = 8 - ((cellNum - cellNum % 11) / 11); //Calculate the row
@@ -93,9 +102,11 @@ void CellPosition::AddCellNum (int addedNum)
 {
 	if (addedNum <= 6 && addedNum >= 1) {
 		int np = GetCellNum() + addedNum;
-		CellPosition cpnew = GetCellPositionFromNum(np);
-		hCell = cpnew.HCell();
-		vCell = cpnew.VCell();
+		if (IsValidCellNum(np)) {
+			CellPosition cpnew = GetCellPositionFromNum(np);
+			hCell = cpnew.HCell();
+			vCell = cpnew.VCell();
+		}
 	}
 
 }

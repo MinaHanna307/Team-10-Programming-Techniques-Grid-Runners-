@@ -14,7 +14,7 @@ Output::Output()
 	UI.wx = 0;
 	UI.wy = 0;
 
-	UI.CellWidth = UI.width / NumHorizontalCells;
+	UI.CellWidth = (UI.width / NumHorizontalCells) - 1;
 	UI.CellHeight = (UI.height - UI.ToolBarHeight - UI.StatusBarHeight) / NumVerticalCells;
 
 	
