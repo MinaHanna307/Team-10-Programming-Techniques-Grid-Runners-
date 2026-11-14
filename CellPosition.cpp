@@ -80,7 +80,7 @@ CellPosition CellPosition::GetCellPositionFromNum(int cellNum)
 {
 	if (cellNum >= 1 && cellNum <= 99) {
 		CellPosition cellPos(0, 0);
-		int h = cellNum % 11 - 1; //Calculate the column
+		int h = cellNum % 11 - 1; //Calculate the column 
 		int v = 8 - ((cellNum - cellNum % 11) / 11); //Calculate the row
 		cellPos.SetHCell((h==-1)? 10:h);
 		cellPos.SetVCell((cellNum%11==0)? (9-cellNum/11):v);
