@@ -84,7 +84,7 @@ ActionType Input::GetUserAction() const
 	// Play Mode UI Handling
 	else	
 	{
-		if (y >= 0 && y < UI.ToolBarHeight) {
+		if (y >= 0 && y < UI.ToolBarHeight) { //The click is at the toolbar
 
 			int ClickedArea = x / UI.MenuItemWidth;
 			switch (ClickedArea) {
@@ -94,9 +94,9 @@ ActionType Input::GetUserAction() const
 			default: return EMPTY;
 			}
 		}
-		if ((y >= UI.ToolBarHeight) && (y < UI.height - UI.StatusBarHeight))
+		if ((y >= UI.ToolBarHeight) && (y < UI.height - UI.StatusBarHeight)) //The click is in the cells area
 		{
-			return GRID_AREA;
+			return GRID_AREA; 
 		}
 		return STATUS;
 	}	
@@ -114,7 +114,7 @@ CellPosition Input::GetCellClicked() const
 	cellPos.SetHCell(x / UI.CellWidth);
 	if ((y >= UI.ToolBarHeight) && (y < UI.height - UI.StatusBarHeight)) {
 		
-		cellPos.SetVCell( (y-UI.ToolBarHeight) / UI.CellHeight); 
+		cellPos.SetVCell( (y-UI.ToolBarHeight) / UI.CellHeight);  //Not sure yet if it works-Osama 
 	
 	}
 
