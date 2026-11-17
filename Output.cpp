@@ -129,6 +129,8 @@ void Output::CreateDesignModeToolBar() const
 	MenuItemImages[ITM_EXIT] = "images\\Menu_Exit.jpg";//Adding every Image to the array
 	MenuItemImages[ITM_CARD] = "images\\Menu_Card.jpg";
 	MenuItemImages[ITM_ELEVATOR] = "images\\Menu_Elevator.jpg";
+	MenuItemImages[ITM_SAVE_GRID] = "images\\Menu_SaveGrid.jpg";
+	MenuItemImages[ITM_LOAD_GRID] = "images\\Menu_LoadGrid.jpg";
 	MenuItemImages[ITM_SWITCH_TO_PLAY_MODE] = "images\\Menu_SwitchToGame.jpg";
 
 	for(int i = 0; i < DESIGN_ITM_COUNT; i++)
@@ -143,11 +145,15 @@ void Output::CreatePlayModeToolBar() const
 
 	string MenuItemImages[PLAY_ITM_COUNT];
 	
+	MenuItemImages[ITM_EXIT] = "images\\Menu_Exit.jpg";
 	MenuItemImages[ITM_SWITCH_TO_DESIGN_MODE] = "images\\Menu_SwitchToGrid.jpg"; //Add every image to the array
 	MenuItemImages[ITM_DICE] = "images\\Menu_Dice.jpg";
+	MenuItemImages[ITM_INPUT_DICE_VALUE] = "images\\Menu_Input_Dice.jpg";
+	MenuItemImages[ITM_NEW_GAME] = "images\\Menu_New_Game.jpg";
 
 	for(int i = 0; i < PLAY_ITM_COUNT; i++)
 		pWind->DrawImage(MenuItemImages[i], i * UI.MenuItemWidth, 0, UI.MenuItemWidth, UI.ToolBarHeight); 
+
 }
 
 void Output::PrintMessage(string msg) const	
@@ -200,8 +206,10 @@ void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playe
 	int x = GetCellStartX(cellPos);
 	int y = GetCellStartY(cellPos);
 
-	pWind->DrawCircle(x+playerNum*10+30, y+UI.CellHeight/2, 7); //Draw players with 10 pixels diffrencce 
-
+	if(playerNum < 2)
+		pWind->DrawCircle(x + playerNum*20 + 40, y + UI.CellHeight/2 - 10 , 8, FILLED); //Draw players with 10 pixels diffrencce 
+	else
+		pWind->DrawCircle(x + (playerNum - 2) * 20 + 40, y + UI.CellHeight/2 + 10, 8, FILLED); 
 }
 
 //TODO DrawElevator using an image 

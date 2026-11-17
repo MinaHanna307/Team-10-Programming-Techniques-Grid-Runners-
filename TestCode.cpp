@@ -21,7 +21,7 @@ int main()
 	//TODO
 	// TEST 2: Drawing Program Cards (Cards 1, 7, 8, 10, 13)
 	CellPosition card_1(0, 0);   // at Node 89
-	CellPosition card_7(0, 10);  // at Node 99
+	CellPosition card_7(1, 2);  // at Node 99
 	CellPosition card_8(3, 7);  // at Node 63
 	CellPosition card_10(6, 10);  // at Node 33
 	CellPosition card_13(5, 8);  // at Node 99
@@ -98,6 +98,18 @@ int main()
 			break;
 		case ROLL_DICE:
 			pOut->PrintMessage("Action: ROLL_DICE selected.");
+			break;
+		case INPUT_DICE_VALUE:
+			pOut->PrintMessage("Action: INPUT_DICE_VALUE selected.");
+			break;
+		case NEW_GAME:
+			pOut->PrintMessage("Action: NEW_GAME selected.");
+			break;
+		case LOAD_GRID:
+			pOut->PrintMessage("Action: LOAD_GRID selected.");
+			break;
+		case SAVE_GRID:
+			pOut->PrintMessage("Action: SAVE_GRID selected.");
 			break;
 		case TO_DESIGN_MODE:
 			pOut->PrintMessage("Action: TO_DESIGN_MODE selected.");

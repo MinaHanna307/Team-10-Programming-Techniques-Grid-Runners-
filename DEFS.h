@@ -11,10 +11,14 @@ enum ActionType // Supported user actions
 	ADD_ELEVATOR,	// Add Elevator Action (replaces Ladder)
 	ADD_CARD,		// Add Program Card Action (Cards 1 - 13)
 	EXIT,			// Exit Application
+	LOAD_GRID,		// Load Grid from file
+	SAVE_GRID,		// Save Grid to file
 	TO_PLAY_MODE,	// Switch to Mainframe Play Mode
 
 	// [2] Actions of Play Mode
 	ROLL_DICE,		// Roll Execution Dice
+	INPUT_DICE_VALUE,// Input Dice Value Action
+	NEW_GAME,		// Start New Game
 	TO_DESIGN_MODE,	// Switch back to Design Mode
 
 	// [3] Navigation / Click Areas

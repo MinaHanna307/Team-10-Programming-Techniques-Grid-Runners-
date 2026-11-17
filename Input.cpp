@@ -69,7 +69,9 @@ ActionType Input::GetUserAction() const
 			case ITM_EXIT: return EXIT;
 			case ITM_ELEVATOR: return ADD_ELEVATOR;
 			case ITM_CARD: return ADD_CARD;
-			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;			
+			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;		
+			case ITM_SAVE_GRID: return SAVE_GRID;
+			case ITM_LOAD_GRID: return LOAD_GRID;
 			default: return EMPTY;
 			}
 		}
@@ -91,6 +93,8 @@ ActionType Input::GetUserAction() const
 			
 			case ITM_SWITCH_TO_DESIGN_MODE: return TO_DESIGN_MODE;
 			case ITM_DICE:return ROLL_DICE;
+			case ITM_INPUT_DICE_VALUE: return INPUT_DICE_VALUE;
+			case ITM_NEW_GAME: return NEW_GAME;
 			default: return EMPTY;
 			}
 		}
