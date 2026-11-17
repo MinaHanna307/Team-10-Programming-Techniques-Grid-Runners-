@@ -210,6 +210,10 @@ void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playe
 		pWind->DrawCircle(x + playerNum*20 + 40, y + UI.CellHeight/2 - 10 , 8, FILLED); //Draw players with 10 pixels diffrencce 
 	else
 		pWind->DrawCircle(x + (playerNum - 2) * 20 + 40, y + UI.CellHeight/2 + 10, 8, FILLED); 
+	pWind->SetBrush(playerColor); //Sets the color of the inner circle -MH
+	pWind->SetPen(playerColor, 1);//Sets the color of the border -MH
+	pWind->DrawCircle(x+playerNum*10+30, y+UI.CellHeight/2, 7); //Draw players with 10 pixels diffrencce 
+
 }
 
 //TODO DrawElevator using an image 
