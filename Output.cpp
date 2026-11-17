@@ -80,12 +80,9 @@ int Output::GetCellStartY(const CellPosition & cellPos) const
 //TODO 
 void Output::DrawCardNumber(const CellPosition & cellPos, int cardNum) const
 {
-	// int w = 0; int h = 0;
-	// int cellNum = cellPos.GetCellNum();  //I don't think they make a diffrence-Osama
-	// pWind->GetIntegerSize(w, h, cellNum);
+	
 	int x = GetCellStartX(cellPos);
 	int y = GetCellStartY(cellPos);
-	pWind->DrawRectangle(x, y, x + UI.CellWidth, y + UI.CellHeight);//Fill the card cell with the color
 	pWind->SetPen(UI.CardNumColor);//Number's color
 	pWind->SetFont(UI.CardNumFont, PLAIN, MODERN, "Poppins");//Number's font
 	pWind->DrawInteger(x + (UI.CellWidth / 2), y + (UI.CellHeight / 4), cardNum);//Drawing the number in the middle of the cell
