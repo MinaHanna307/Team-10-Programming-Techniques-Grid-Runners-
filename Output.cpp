@@ -11,8 +11,8 @@ Output::Output()
 
 	UI.width = 1210; 
 	UI.height = 610; 
-	UI.wx = 0;
-	UI.wy = 0;
+	UI.wx = 20;
+	UI.wy = 20;
 
 	UI.CellWidth = (UI.width / NumHorizontalCells) - 1;
 	UI.CellHeight = (UI.height - UI.ToolBarHeight - UI.StatusBarHeight) / NumVerticalCells;
@@ -66,14 +66,14 @@ Input* Output::CreateInput() const
 //TODO 
 int Output::GetCellStartX(const CellPosition & cellPos) const//Calculate cells most left x
 {
-	int x=(cellPos.HCell()*UI.CellWidth) + UI.wx;
+	int x=(cellPos.HCell()*UI.CellWidth);
 	return x;
 }
 
 //TODO  
 int Output::GetCellStartY(const CellPosition & cellPos) const 
 {
-	int y= (cellPos.VCell() * UI.CellHeight) +UI.wy+UI.ToolBarHeight; //Calculate cells upper y
+	int y= (cellPos.VCell() * UI.CellHeight)+UI.ToolBarHeight; //Calculate cells upper y
 	return y;
 }
 
@@ -85,7 +85,8 @@ void Output::DrawCardNumber(const CellPosition & cellPos, int cardNum) const
 	int y = GetCellStartY(cellPos);
 	pWind->SetPen(UI.CardNumColor);//Number's color
 	pWind->SetFont(UI.CardNumFont, PLAIN, MODERN, "Poppins");//Number's font
-	pWind->DrawInteger(x + (UI.CellWidth / 2), y + (UI.CellHeight / 4), cardNum);//Drawing the number in the middle of the cell
+	if (cardNum >= 10) { pWind->DrawInteger(x + (UI.CellWidth / 2) - 10, y + (UI.CellHeight / 4)+5, cardNum); }
+else pWind->DrawInteger(x + (UI.CellWidth / 2)-5, y + (UI.CellHeight / 4)+5, cardNum);//Drawing the number in the middle of the cell
 	
 }
 
