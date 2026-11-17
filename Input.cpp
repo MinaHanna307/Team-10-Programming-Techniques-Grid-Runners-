@@ -66,7 +66,7 @@ ActionType Input::GetUserAction() const
 			switch (ClickedItemOrder)
 			{
 			
-			case ITM_EXIT: return EXIT;
+			case ITM_EXIT_DESIGN: return EXIT;
 			case ITM_ELEVATOR: return ADD_ELEVATOR;
 			case ITM_CARD: return ADD_CARD;
 			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;		
@@ -90,7 +90,8 @@ ActionType Input::GetUserAction() const
 
 			int ClickedArea = x / UI.MenuItemWidth;
 			switch (ClickedArea) {
-			
+
+			case ITM_EXIT_PLAY: return EXIT;
 			case ITM_SWITCH_TO_DESIGN_MODE: return TO_DESIGN_MODE;
 			case ITM_DICE:return ROLL_DICE;
 			case ITM_INPUT_DICE_VALUE: return INPUT_DICE_VALUE;

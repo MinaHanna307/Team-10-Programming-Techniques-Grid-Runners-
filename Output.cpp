@@ -126,7 +126,7 @@ void Output::CreateDesignModeToolBar() const
 
 	string MenuItemImages[DESIGN_ITM_COUNT];
 	
-	MenuItemImages[ITM_EXIT] = "images\\Menu_Exit.jpg";//Adding every Image to the array
+	MenuItemImages[ITM_EXIT_DESIGN] = "images\\Menu_Exit.jpg";//Adding every Image to the array
 	MenuItemImages[ITM_CARD] = "images\\Menu_Card.jpg";
 	MenuItemImages[ITM_ELEVATOR] = "images\\Menu_Elevator.jpg";
 	MenuItemImages[ITM_SAVE_GRID] = "images\\Menu_SaveGrid.jpg";
@@ -145,7 +145,7 @@ void Output::CreatePlayModeToolBar() const
 
 	string MenuItemImages[PLAY_ITM_COUNT];
 	
-	MenuItemImages[ITM_EXIT] = "images\\Menu_Exit.jpg";
+	MenuItemImages[ITM_EXIT_PLAY] = "images\\Menu_Exit.jpg";
 	MenuItemImages[ITM_SWITCH_TO_DESIGN_MODE] = "images\\Menu_SwitchToGrid.jpg"; //Add every image to the array
 	MenuItemImages[ITM_DICE] = "images\\Menu_Dice.jpg";
 	MenuItemImages[ITM_INPUT_DICE_VALUE] = "images\\Menu_Input_Dice.jpg";
@@ -167,7 +167,9 @@ void Output::PrintMessage(string msg) const
 //TODO
 void Output::PrintPlayersInfo(string info)
 {
-	
+	pWind->SetPen(UI.PlayerInfoColor);
+	pWind->SetFont(16, BOLD, BY_NAME, "Consolas");
+	pWind->DrawString(UI.width - 450, 0, info);
 }
 
 void Output::DrawCell(const CellPosition & cellPos, int cardNum) const

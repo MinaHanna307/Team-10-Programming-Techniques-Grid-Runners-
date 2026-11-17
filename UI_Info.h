@@ -20,7 +20,7 @@ enum GUI_MODE		// Graphical user interface mode
 enum DESIGN_MODE_ITEMS // Items of Design Mode
 {
 	
-	ITM_EXIT,              // Exit Application
+	ITM_EXIT_DESIGN,              // Exit Application
 	ITM_ELEVATOR,
 	ITM_CARD,
 	ITM_SAVE_GRID,
@@ -32,7 +32,7 @@ enum DESIGN_MODE_ITEMS // Items of Design Mode
 //TODO 
 enum PLAY_MODE_ITEMS // Items of Play Mode
 {
-	
+	ITM_EXIT_PLAY,              // Exit Application
 	ITM_SWITCH_TO_DESIGN_MODE,
 	ITM_DICE,
 	ITM_INPUT_DICE_VALUE,
