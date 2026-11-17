@@ -200,6 +200,8 @@ void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playe
 	int x = GetCellStartX(cellPos);
 	int y = GetCellStartY(cellPos);
 
+	pWind->SetBrush(playerColor); //Sets the color of the inner circle -MH
+	pWind->SetPen(playerColor, 1);//Sets the color of the border -MH
 	pWind->DrawCircle(x+playerNum*10+30, y+UI.CellHeight/2, 7); //Draw players with 10 pixels diffrencce 
 
 }
