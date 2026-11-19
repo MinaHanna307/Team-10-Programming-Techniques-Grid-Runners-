@@ -13,6 +13,10 @@ enum ActionType // Supported user actions
 	EXIT,			// Exit Application
 	LOAD_GRID,		// Load Grid from file
 	SAVE_GRID,		// Save Grid to file
+	COPY,			// Copy Selected Cell
+	CUT,			// Cut Selected Cell
+	PASTE,			// Paste Selected Cell
+	CANCEL,			// Cancel Selected Cell
 	TO_PLAY_MODE,	// Switch to Mainframe Play Mode
 
 	// [2] Actions of Play Mode
