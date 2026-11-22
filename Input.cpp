@@ -116,12 +116,12 @@ CellPosition Input::GetCellClicked() const
 	CellPosition cellPos;
 	//Complete the function
 	
-	cellPos.SetHCell(x / UI.CellWidth);
-	if ((y >= UI.ToolBarHeight) && (y < UI.height - UI.StatusBarHeight)) {
-		
-		cellPos.SetVCell( (y-UI.ToolBarHeight) / UI.CellHeight);  //Not sure yet if it works-Osama 
-	
-	}
+	if ((y >= UI.ToolBarHeight) && (y < UI.height - UI.StatusBarHeight) && (x > 0 && x < UI.width)) {
 
+		cellPos.SetVCell((y - UI.ToolBarHeight) / UI.CellHeight);
+		cellPos.SetHCell(x / UI.CellWidth);
+	}
+	else
+		return CellPosition(-1, -1);
 	return cellPos;
 }
