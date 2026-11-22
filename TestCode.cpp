@@ -115,6 +115,22 @@ int main()
 			pOut->PrintMessage("Action: TO_DESIGN_MODE selected.");
 			pOut->CreateDesignModeToolBar();
 			break;
+		case COPY:
+			pOut->PrintMessage("Action: COPY selected.");
+			pOut->CreateDesignModeToolBar();
+			break;
+		case CUT:
+			pOut->PrintMessage("Action: CUT selected.");
+			pOut->CreateDesignModeToolBar();
+			break;
+		case PASTE:
+			pOut->PrintMessage("Action: PASTE selected.");
+			pOut->CreateDesignModeToolBar();
+			break;
+		case CANCEL:
+			pOut->PrintMessage("Action: CANCEL selected.");
+			pOut->CreateDesignModeToolBar();
+			break;
 		case ADD_ELEVATOR:
 			pOut->PrintMessage("Action: ADD_ELEVATOR selected.");
 			break;

@@ -9,8 +9,8 @@ Output::Output()
 	UI.ToolBarHeight = 55;
 	UI.MenuItemWidth = 55;
 
-	UI.width = 1210; 
-	UI.height = 610; 
+	UI.width = 1366; 
+	UI.height = 700; 
 	UI.wx = 0;
 	UI.wy = 0;
 
@@ -66,14 +66,14 @@ Input* Output::CreateInput() const
 //TODO 
 int Output::GetCellStartX(const CellPosition & cellPos) const//Calculate cells most left x
 {
-	int x=(cellPos.HCell()*UI.CellWidth) + UI.wx;
+	int x=(cellPos.HCell()*UI.CellWidth);
 	return x;
 }
 
 //TODO  
 int Output::GetCellStartY(const CellPosition & cellPos) const 
 {
-	int y= (cellPos.VCell() * UI.CellHeight) +UI.wy+UI.ToolBarHeight; //Calculate cells upper y
+	int y= (cellPos.VCell() * UI.CellHeight)+UI.ToolBarHeight; //Calculate cells upper y
 	return y;
 }
 
@@ -85,7 +85,8 @@ void Output::DrawCardNumber(const CellPosition & cellPos, int cardNum) const
 	int y = GetCellStartY(cellPos);
 	pWind->SetPen(UI.CardNumColor);//Number's color
 	pWind->SetFont(UI.CardNumFont, PLAIN, MODERN, "Poppins");//Number's font
-	pWind->DrawInteger(x + (UI.CellWidth / 2), y + (UI.CellHeight / 4), cardNum);//Drawing the number in the middle of the cell
+	if (cardNum >= 10) { pWind->DrawInteger(x + (UI.CellWidth / 2) - 10, y + (UI.CellHeight / 4)+5, cardNum); }
+else pWind->DrawInteger(x + (UI.CellWidth / 2)-5, y + (UI.CellHeight / 4)+5, cardNum);//Drawing the number in the middle of the cell
 	
 }
 
@@ -128,6 +129,10 @@ void Output::CreateDesignModeToolBar() const
 	MenuItemImages[ITM_ELEVATOR] = "images\\Menu_Elevator.jpg";
 	MenuItemImages[ITM_SAVE_GRID] = "images\\Menu_SaveGrid.jpg";
 	MenuItemImages[ITM_LOAD_GRID] = "images\\Menu_LoadGrid.jpg";
+	MenuItemImages[ITM_COPY] = "images\\Menu_Copy.jpg";
+	MenuItemImages[ITM_CUT] = "images\\Menu_Cut.jpg";
+	MenuItemImages[ITM_PASTE] = "images\\Menu_Paste.jpg";
+	MenuItemImages[ITM_CANCEL] = "images\\Menu_Cancel.jpg";
 	MenuItemImages[ITM_SWITCH_TO_PLAY_MODE] = "images\\Menu_SwitchToGame.jpg";
 
 	for(int i = 0; i < DESIGN_ITM_COUNT; i++)
@@ -208,15 +213,6 @@ void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playe
 	pWind->SetBrush(playerColor); //Sets the color of the inner circle -MH
 	pWind->SetPen(playerColor, 1);//Sets the color of the border -MH
 	pWind->DrawCircle(x + (playerNum % 2) * (UI.CellWidth / 6) + (UI.CellWidth / 6), y + (playerNum / 2) * (UI.CellHeight / 3) + (UI.CellHeight / 3), 7); //Draw players
-	//int x = GetCellStartX(cellPos);
-	//int y = GetCellStartY(cellPos);
-
-	//if(playerNum < 2)
-	//	pWind->DrawCircle(x + playerNum*20 + 40, y + UI.CellHeight/2 - 10 , 8, FILLED); //Draw players with 10 pixels diffrencce 
-	//else
-	//	pWind->DrawCircle(x + (playerNum - 2) * 20 + 40, y + UI.CellHeight/2 + 10, 8, FILLED); 
-	//pWind->SetBrush(playerColor); //Sets the color of the inner circle -MH
-	//pWind->SetPen(playerColor, 1);//Sets the color of the border -MH
 
 }
 

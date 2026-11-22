@@ -72,6 +72,10 @@ ActionType Input::GetUserAction() const
 			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;		
 			case ITM_SAVE_GRID: return SAVE_GRID;
 			case ITM_LOAD_GRID: return LOAD_GRID;
+			case ITM_COPY: return COPY;
+			case ITM_CUT: return CUT;
+			case ITM_PASTE: return PASTE;
+			case ITM_CANCEL: return CANCEL;
 			default: return EMPTY;
 			}
 		}
