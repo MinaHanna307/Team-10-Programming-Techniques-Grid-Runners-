@@ -80,7 +80,29 @@ int Output::GetCellStartY(const CellPosition & cellPos) const
 //TODO 
 void Output::DrawCardNumber(const CellPosition & cellPos, int cardNum) const
 {
-	
+	int cellNum = cellPos.GetCellNum();
+int cellStartX = GetCellStartX(cellPos);
+int cellStartY = GetCellStartY(cellPos);
+
+if (cellNum == 1 || cellNum==99) {
+	pWind->SetPen(UI.GridLineColor, 1);
+	pWind->SetBrush(UI.CellColor_NoCard);
+
+	pWind->DrawRectangle(cellStartX, cellStartY, cellStartX + UI.CellWidth, cellStartY + UI.CellHeight);
+
+	pWind->SetPen(UI.CellNumColor);
+	pWind->SetFont(UI.CellNumFont, BOLD, BY_NAME, "Consolas");
+
+	int w = 0, h = 0;
+	pWind->GetIntegerSize(w, h, cellNum);
+
+	int x = cellStartX + (UI.CellWidth - w - 3);
+	int y = cellStartY + (UI.CellHeight - h - 3);
+
+	pWind->DrawInteger(x, y, cellNum);
+	return;
+
+}
 	int x = GetCellStartX(cellPos);
 	int y = GetCellStartY(cellPos);
 	pWind->SetPen(UI.CardNumColor);//Number's color
