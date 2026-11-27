@@ -202,7 +202,7 @@ void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
 	pWind->DrawInteger(x, y, cellNum);
 
 	//TODO uncomment the code
-	if (cardNum != -1 && cellnum != 1 && cellNum!= 99)
+	if (cardNum != -1 && cellNum != 1 && cellNum!= 99)
 		DrawCardNumber(cellPos, cardNum);
 	
 }
