@@ -125,16 +125,18 @@ void Output::CreateDesignModeToolBar() const
 	string MenuItemImages[DESIGN_ITM_COUNT];
 	
 	MenuItemImages[ITM_EXIT_DESIGN] = "images\\Menu_Exit.jpg";//Adding every Image to the array
-	MenuItemImages[ITM_CARD] = "images\\Menu_Card.jpg";
 	MenuItemImages[ITM_ELEVATOR] = "images\\Menu_Elevator.jpg";
 	MenuItemImages[ITM_SAVE_GRID] = "images\\Menu_SaveGrid.jpg";
 	MenuItemImages[ITM_LOAD_GRID] = "images\\Menu_LoadGrid.jpg";
+	MenuItemImages[ITM_CARD] = "images\\Menu_Card.jpg";
+	MenuItemImages[ITM_EDIT_CARD] = "images\\Menu_Edit_Card.jpg";
 	MenuItemImages[ITM_COPY] = "images\\Menu_Copy.jpg";
 	MenuItemImages[ITM_CUT] = "images\\Menu_Cut.jpg";
 	MenuItemImages[ITM_PASTE] = "images\\Menu_Paste.jpg";
+	MenuItemImages[ITM_DELETE_OBJECT] = "images\\Menu_Delete_Object.jpg";
 	MenuItemImages[ITM_CANCEL] = "images\\Menu_Cancel.jpg";
 	MenuItemImages[ITM_SWITCH_TO_PLAY_MODE] = "images\\Menu_SwitchToGame.jpg";
-
+	
 	for(int i = 0; i < DESIGN_ITM_COUNT; i++)
 		pWind->DrawImage(MenuItemImages[i], i * UI.MenuItemWidth, 0, UI.MenuItemWidth, UI.ToolBarHeight);
 }
