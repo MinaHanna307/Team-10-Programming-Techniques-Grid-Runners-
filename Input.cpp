@@ -68,15 +68,18 @@ ActionType Input::GetUserAction() const
 			
 			case ITM_EXIT_DESIGN: return EXIT;
 			case ITM_ELEVATOR: return ADD_ELEVATOR;
-			case ITM_CARD: return ADD_CARD;
 			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;		
 			case ITM_SAVE_GRID: return SAVE_GRID;
 			case ITM_LOAD_GRID: return LOAD_GRID;
+			case ITM_CARD: return ADD_CARD;
+			case ITM_EDIT_CARD: return EDIT_CARD;
 			case ITM_COPY: return COPY;
 			case ITM_CUT: return CUT;
 			case ITM_PASTE: return PASTE;
+			case ITM_DELETE_OBJECT: return DELETE_OBJECT;
 			case ITM_CANCEL: return CANCEL;
 			default: return EMPTY;
+			
 			}
 		}
 
