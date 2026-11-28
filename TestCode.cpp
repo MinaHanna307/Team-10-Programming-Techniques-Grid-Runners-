@@ -87,7 +87,12 @@ int main()
 		ActType = pIn->GetUserAction();
 		switch (ActType)
 		{
-		
+		case EDIT_CARD:
+			pOut->PrintMessage("Action: EDIT_CARD selected.");
+			break;
+		case DELETE_OBJECT:
+			pOut->PrintMessage("Action: DELETE_OBJECT selected.");
+			break;
 		case ADD_CARD:
 			pOut->PrintMessage("Action: ADD_CARD selected.");
 			break;
