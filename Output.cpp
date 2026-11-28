@@ -200,7 +200,7 @@ void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
 	pWind->DrawInteger(x, y, cellNum);
 
 	//TODO uncomment the code
-	if (cardNum != -1 && cellnum != 1 && cellNum!= 99)
+	if (cardNum != -1 && cellNum != 1 && cellNum!= 99)
 		DrawCardNumber(cellPos, cardNum);
 	
 }
@@ -221,9 +221,9 @@ void Output::DrawElevator(const CellPosition & elevCell) const
 {
 	int y = elevCell.VCell(); //Get the the row of the cell
 	if (y < 8 && y > 0 ) {    //Elevator can't be on row 0 and 8
-	int sx = GetCellStartX(elevCell);  //The cell's x and y
-	int sy= GetCellStartY(elevCell);
-	pWind->DrawImage("images\\Menu_Elevator.jpg", sx, sy, UI.CellWidth, UI.CellHeight);
+		int sx = GetCellStartX(elevCell);  //The cell's x and y
+		int sy= GetCellStartY(elevCell);
+		pWind->DrawImage("images\\Menu_Elevator.jpg", sx, sy, UI.CellWidth, UI.CellHeight);
 	}
 }
 
