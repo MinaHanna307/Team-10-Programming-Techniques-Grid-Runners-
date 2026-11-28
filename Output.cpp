@@ -169,11 +169,18 @@ void Output::PrintMessage(string msg) const
 }
 
 //TODO
-void Output::PrintPlayersInfo(string info)
+void Output::PrintPlayersInfo(int PIndex, int coins, int steps, int turn)
 {
 	pWind->SetPen(UI.PlayerInfoColor);
 	pWind->SetFont(16, BOLD, BY_NAME, "Consolas");
-	pWind->DrawString(UI.width - 450, 0, info);
+	string pIndex = to_string(PIndex);
+	string Coins = "P" + pIndex + ":" + to_string(coins) + " Coins";
+	string Steps = "P" + pIndex + ":" + to_string(steps) + " Steps";
+	int current = turn % 4;
+	string Current = "Current Turn: P" + to_string(current);
+	pWind->DrawString(UI.width - 450 + 110 * PIndex, 0, Coins);
+	pWind->DrawString(UI.width - 450 + 110 * PIndex, 18, Steps);
+	pWind->DrawString(UI.width - 450, 36, Current);
 }
 
 void Output::DrawCell(const CellPosition & cellPos, int cardNum) const

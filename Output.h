@@ -32,7 +32,7 @@ public:
 	void CreatePlayModeToolBar() const;
 	
 	void PrintMessage(string msg) const;
-	void PrintPlayersInfo(string info);
+	void PrintPlayersInfo(int PIndex, int coins, int steps, int turn);
 
 	void DrawCell(const CellPosition & cellpos, int cardNum=-1) const;	
 	void DrawPlayer(const CellPosition & cellpos, int playerNum, color playerColor) const;  

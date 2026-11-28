@@ -99,7 +99,8 @@ int main()
 		case TO_PLAY_MODE:
 			pOut->PrintMessage("Action: TO_PLAY_MODE selected.");
 			pOut->CreatePlayModeToolBar();
-			pOut->PrintPlayersInfo("P0:100Coins  P1:100Coins  P2:100Coins  P3:100Coins");
+			for (int i = 0; i < 4; i++)
+				pOut->PrintPlayersInfo(i, 100, 0, 0);
 			break;
 		case ROLL_DICE:
 			pOut->PrintMessage("Action: ROLL_DICE selected.");
