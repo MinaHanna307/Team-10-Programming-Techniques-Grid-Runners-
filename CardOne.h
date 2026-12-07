@@ -13,7 +13,8 @@ public:
 
     virtual void ReadCardParameters(Grid * pGrid) override;
     virtual void Apply(Grid* pGrid, Player* pPlayer) override;
-
+    virtual void Draw(Output* pOut) const ; // Osama Added This . "I don't know if this permissible".
     virtual void Save(ofstream & OutFile) override;
     virtual void Load(ifstream & InFile) override;
+    
 };

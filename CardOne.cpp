@@ -33,7 +33,9 @@ void CardOne::Apply(Grid* pGrid, Player* pPlayer)
     pPlayer->SetWallet(currentWallet - walletAmount);
     pGrid->PrintErrorMessage("Card 1 executed: Deducted " + to_string(walletAmount) + " coins from your wallet.");
 }
-
+ void CardOne:: Draw(Output* pOut) const {
+     pOut->DrawCell(position, 1);
+};
 void CardOne::Save(ofstream & OutFile)
 {
     OutFile << "1" << " " << position.GetCellNum()<< " " << walletAmount << endl;

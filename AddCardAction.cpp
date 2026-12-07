@@ -3,10 +3,13 @@
 #include "Input.h"
 #include "Output.h"
 #include "CardOne.h"
+#include "CardTwo.h"
+
 
 AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
 {
 	// Initializes the pManager pointer of Action with the passed pointer
+
 }
 
 AddCardAction::~AddCardAction()
@@ -31,8 +34,11 @@ void AddCardAction::getValidCell(CellPosition& pos)
 			CancelAction();
 			return;
 		}
-		CellPosition p(x, y);
-		pos = p;
+		if (pos.IsValidCell() && pos.GetCellNum() != 1 && pos.GetCellNum() != 99) {
+			CellPosition p(x, y);
+			pos = p;
+			return;
+		}
 
 
 
@@ -51,12 +57,33 @@ void AddCardAction::ReadActionParameters()
 
 	// 1- Get a Pointer to the Input / Output Interfaces
 	
+		Grid* pGrid = pManager->GetGrid();
+		Output* pOut = pGrid->GetOutput();
+		Input* pIn = pGrid->GetInput();
+
 	// 2- Read a correct "cardPosition" parameter (its cell position) and set its data member, of course you have to use AddCardAction::getValidCell()
-	
+		CellPosition pos = pIn->GetCellClicked(); //Getting the Cellposition from users click
+		
+		AddCardAction::getValidCell(pos);
 	
 	// 3- Read a correct "cardNumber" parameter and set its data member
-
+		pOut->PrintMessage("Enter Card Number");
+		int check =pIn->GetInteger(pOut);
+		if (check > 0 && check < 14) cardNumber = check;
+		else
+		{
+			bool valid = true;
+			while (valid) {
+				pOut->PrintMessage("Enter a valid number 1:13");
+				int check2 = pIn->GetInteger(pOut);
+				if (check2 > 0 && check2 < 14) {
+					cardNumber = check2;
+					valid = false;
+				}
+			}
+		}
 	// 4- Clear status bar
+		pOut->ClearStatusBar();
 }
 
 void AddCardAction::Execute() 
@@ -69,7 +96,7 @@ void AddCardAction::Execute()
 	// == Here are some guideline steps (numbered below) to implement this function ==
 
 	// 1- The first line of any Action Execution is to read its parameter first
-	
+	AddCardAction::ReadActionParameters();
 	// 2- Switch case on cardNumber data member and create the appropriate card object type
 	Card * pCard = NULL; // will point to the card object type
 	switch (cardNumber)
@@ -79,18 +106,20 @@ void AddCardAction::Execute()
 		break;
 
 		// A- Add the remaining cases
-
+	case 2:	
+		pCard = new CardTwo(cardPosition);
+		break;
 	}
 
 	// 3- if pCard is correctly set in the switch case (i.e. if pCard is pointing to an object -- NOT NULL)
 	if (pCard)
 	{
 		// A- We get a pointer to the Grid from the ApplicationManager
-
+			Grid* pGrid = pManager->GetGrid();
 		// B- Make the "pCard" reads its card parameters: ReadCardParameters(), It is virtual and depends on the card type
-
+			pCard->ReadCardParameters(pGrid);
 		// C- Add the card object to the GameObject of its Cell:
-
+			pGrid->AddObjectToCell(pCard);
 		
 	}
 
