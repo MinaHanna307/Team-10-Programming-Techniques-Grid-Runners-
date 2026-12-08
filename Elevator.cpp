@@ -12,6 +12,7 @@ Elevator::Elevator(const CellPosition& elevatorPos)
 
 Elevator::~Elevator()
 {
+	delete[] targetElevatorsCells;
 }
 
 void Elevator::Draw(Output* pOut) const
@@ -22,11 +23,22 @@ void Elevator::Draw(Output* pOut) const
 //TODO for Each elevator in the target elevators add the other Connected Elevators to the target elevator cells
 void Elevator::formElevatorsGroup()
 {
-    int j = 0;
-    
-        
-    
-
+    for (int i = 0; i < actualNumofConnectedElevators; i++)
+    {
+        Elevator* targetElevator = dynamic_cast<Elevator*>(targetElevatorsCells[i]->GetGameObject());
+        if (targetElevator)
+        {
+			targetElevator->AddTargetElevatorCell(gameObjectCell); // Add the source elevator cell to the target elevator's list
+			targetElevator->groupNo = groupNo; // Set the group number of the target elevator to match the source elevator's group number
+            for (int j = 1; j < actualNumofConnectedElevators; j++)
+            {
+                if (targetElevator->gameObjectCell != targetElevatorsCells[j]) // Avoid adding itself
+                {
+                    targetElevator->AddTargetElevatorCell(targetElevatorsCells[j]);
+                }
+            }
+		}
+    }
 }
 
 void Elevator::Apply(Grid* pGrid, Player* pPlayer)
@@ -35,9 +47,11 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
     // Check Elevator Rules in phase 1 Document 
     // 
     // == Here are some guideline steps (numbered below) to implement this function ==
-
+    if (this->gameObjectCell != pPlayer->GetCell()) {
+        return;
+	}
     // 1- Print a message "You have reached a Elevator. Click to continue ..." and wait mouse click
-
+	pGrid->PrintErrorMessage("You have reached an Elevator. Click to continue ...");
     // 2- Apply the Elevator's effect by moving the player to the exit elevator Cell Position
     //  --> Randomly pick one connected exit elevator
     //  --> Apply Downward Bypass Fee Rule (20 coins) if the player has coins >= 20, if he refuses
@@ -45,13 +59,77 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
     //  --> Apply the actual Mmvement to the chosen exit elevator cell grid.
     //
     // Review the "pGrid" functions and decide which function can be used for that
+	int randomIndex = rand() % actualNumofConnectedElevators;
+    if (targetElevatorsCells[randomIndex]->GetCellPosition().GetCellNum() < gameObjectCell->GetCellPosition().GetCellNum()) {
+		pGrid->PrintErrorMessage("You are moving downwards. You can pay 20 coins to bypass the fee. Click CANCEL to dismiss the offer or Click to continue ...");
+		ActionType actType = pGrid->GetInput()->GetUserAction();
+        if(actType == CANCEL) {
+            pPlayer->SetCell(targetElevatorsCells[randomIndex]);
+            return;
+		}
+        if (pPlayer->GetWallet() >= 20) {
+            pPlayer->SetWallet(pPlayer->GetWallet() - 20);
+			pGrid->PrintErrorMessage("You have paid 20 coins to bypass the fee. Click to continue ...");
+            return;
+        }
+        else {
+            pGrid->PrintErrorMessage("Not enough coins! Moving downwards. Click to continue...");
+        }
+	}
+	pPlayer->SetCell(targetElevatorsCells[randomIndex]);
+    return;
+}
+void Elevator::Save(ofstream& OutFile)
+{
+    OutFile << gameObjectCell->GetCellPosition().GetCellNum() << " ";
+    OutFile << actualNumofConnectedElevators << " ";
+    for (int i = 0; i < actualNumofConnectedElevators; i++) {
+        OutFile << targetElevatorsCells[i]->GetCellPosition().GetCellNum() << " ";
+    }
+	OutFile << endl;
+}
+void Elevator::Load(ifstream& InFile)
+{
+    int sourceCellNum = 0;
+    int actualNumofConnectedElevators = 0;
 
+    if (InFile >> sourceCellNum >> actualNumofConnectedElevators) {
+        gameObjectCell->GetCellPosition().GetCellPositionFromNum(sourceCellNum);
+
+        // Clean up any existing array before allocating a new one
+        delete[] targetElevatorsCells;
+        targetElevatorsCells = nullptr;
+
+        if (actualNumofConnectedElevators > 0) {
+            targetElevatorsCells = new Cell * [actualNumofConnectedElevators]; // Match your actual cell pointer type
+
+            for (int i = 0; i < actualNumofConnectedElevators; i++) {
+                int targetCellNum = 0;
+                if (InFile >> targetCellNum) {
+                    targetElevatorsCells[i]->GetCellPosition().GetCellPositionFromNum(targetCellNum);
+                }
+                else {
+                    // Handle unexpected/corrupt file data early
+                    actualNumofConnectedElevators = i;
+                    break;
+                }
+            }
+        }
+    }
 }
 int Elevator::getActualNumofConnectedElevators() const
 {
     return actualNumofConnectedElevators;
 }
 
+void Elevator::AddTargetElevatorCell(Cell* c)
+{
+    if (actualNumofConnectedElevators < 4)
+    {
+        targetElevatorsCells[actualNumofConnectedElevators] = c;
+        actualNumofConnectedElevators++;
+	}
+}
 const Cell** Elevator::getTargetElevatorsCells() const
 {
     return targetElevatorsCells;

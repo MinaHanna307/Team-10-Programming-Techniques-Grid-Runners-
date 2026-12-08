@@ -49,6 +49,46 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
     //TODO: Add a case for EACH Action type in the Design mode or Play mode, Do not add the "Cancel" action
     switch (ActType)
     {
+	case EDIT_CARD:
+		pOut->PrintMessage("Action: EDIT_CARD selected.");
+		break;
+
+	case DELETE_OBJECT:
+		pOut->PrintMessage("Action: DELETE_OBJECT selected.");
+		break;
+
+	case ROLL_DICE:
+		pOut->PrintMessage("Action: ROLL_DICE selected.");
+		break;
+
+	case INPUT_DICE_VALUE:
+		pOut->PrintMessage("Action: INPUT_DICE_VALUE selected.");
+		break;
+
+	case NEW_GAME:
+		pOut->PrintMessage("Action: NEW_GAME selected.");
+		break;
+
+	case LOAD_GRID:
+		pOut->PrintMessage("Action: LOAD_GRID selected.");
+		break;
+
+	case SAVE_GRID:
+		pOut->PrintMessage("Action: SAVE_GRID selected.");
+		break;
+
+	case COPY:
+		pOut->PrintMessage("Action: COPY selected.");
+        break;
+
+	case CUT:
+		pOut->PrintMessage("Action: CUT selected.");
+		break;
+
+	case PASTE:
+		pOut->PrintMessage("Action: PASTE selected.");
+		break;
+
     case ADD_ELEVATOR:
         pAct = new AddElevatorAction(this);
         break;

@@ -27,16 +27,13 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
     bool valid = false;
     while (!valid)
     {
-
-        int x = -1; int y = -1;
-        pIn->GetPointClicked(x,y);
-        if (pIn->IsCancel(x,y))
+		ActionType actType = pIn->GetUserAction();
+        if (actType == CANCEL)
         {
             CancelAction();
             return;
         }
-        CellPosition p(x, y);
-        pos = p;
+        pos = pIn->GetCellClicked();
     
         //General Validation
         if (!pos.IsValidCell())
@@ -49,17 +46,31 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
         if (isTargetCellElevator)
         {
             // Target Validation: Cannot target itself
-            
+            if (pos.VCell() == startPos.VCell() && pos.HCell() == startPos.HCell())
+            {
+                pGrid->PrintErrorMessage("Error: Target Elevator cannot be the same as the Source Elevator! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+                continue;
+			}
         }
         // Validate Row Restriction Rule: Source Cell cannot be on Row 1 (Cells 1-11) or Row 9 (Cells 89-99)
         // Vertical cell index vCell is 0-indexed (Row 0 is top / Row 8 is bottom)
-       
-
+        if (!isTargetCellElevator && (pos.VCell() == 0 || pos.VCell() == 8))
+        {
+            pGrid->PrintErrorMessage("Error: Source Elevator cannot be placed on Row 1 or Row 9! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+            continue;
+		}
         // Validate Cell Restriction Rule: : Cell cannot be Start Cell (1) or End Cell (99)
-       
-
+        if (isTargetCellElevator && (pos.GetCellNum() == 1 || pos.GetCellNum() == 99))
+        {
+            pGrid->PrintErrorMessage("Error: Target Elevator cannot be placed on Cell 1 or Cell 99! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+            continue;
+        }
         //Check if it contains another GameObject
-       
+        if (pGrid -> HasElevator(pos) || pGrid->HasCard(pos))
+        {
+            pGrid->PrintErrorMessage("Error: Elevator cannot be placed on a cell that already contains another GameObject! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+            continue;
+        }
         valid = true;
     }
 }
@@ -76,16 +87,28 @@ void AddElevatorAction::ReadActionParameters()
     CellPosition pos;
     getValidCell(pos,false);
     startPos = pos;
-
+    if (startPos.VCell() == -1 && startPos.HCell() == -1) // Check if action was canceled
+    {
+        return;
+    }
     // 2. Read a correct number of connected exit target elevators (1 to 4)
     pOut->PrintMessage("Enter number of connected target exit elevators (1 to 4):");
     int numTargets = 0;
     bool valid = false;
     while (!valid)
     {
-
-        
-
+        ActionType actType = pIn->GetUserAction();
+        if (actType == CANCEL)
+        {
+            CancelAction();
+            return;
+        }
+		numTargets = pIn->GetInteger(pOut);
+        if (numTargets < 1 || numTargets > 4)
+        {
+            pGrid->PrintErrorMessage("Error: Number of connected target exit elevators must be between 1 and 4! Enter a valid number Or Cancel the action by pressing the Cancel Icon ...");
+            continue;
+		}
         actualNumberOftargetPositions = numTargets;
         valid = true;
     }
@@ -108,7 +131,10 @@ void AddElevatorAction::Execute()
 {
     // 1. Read parameters first
     ReadActionParameters();
-
+    if (startPos.VCell() == -1 && startPos.HCell() == -1) // Check if action was canceled
+    {
+        return;
+	}
 
     // 2. Create Source Elevator object and Target Elevator objects with parameters read
     Elevator* pSourceElevator = new Elevator(startPos);
@@ -131,4 +157,10 @@ void AddElevatorAction::Execute()
     //4.Form the elevator group
     pSourceElevator->formElevatorsGroup();
   
+}
+
+void AddElevatorAction::CancelAction()
+{
+	startPos = CellPosition(-1, -1);
+    return;
 }
