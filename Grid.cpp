@@ -94,24 +94,52 @@ void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
             switch (ObT)
             {
             case ELEVATOR:
-                Elevator* pObj = dynamic_cast<Elevator*>(CellList[i][j]->GetGameObject());
-                if (pObj)
+            {
+                Elevator* pElevator = dynamic_cast<Elevator*>(CellList[i][j]->GetGameObject());
+                if (pElevator)
                 {
-                    pObj->Save(OutFile);
+                    pElevator->Save(OutFile);
                 }
                 break;
+            }
             case CARD:
-                Card* pObj = dynamic_cast<Card*>(CellList[i][j]->GetGameObject());
-                if (pObj)
+            {
+                Card* pCard = dynamic_cast<Card*>(CellList[i][j]->GetGameObject());
+                if (pCard)
                 {
-                    pObj->Save(OutFile);
+                    pCard->Save(OutFile);
                 }
                 break;
+            }
             default:
                 break;
             }
         }
     }
+}
+
+Elevator* Grid::HasElevator(const CellPosition& pos) const
+{
+	int vCell = pos.VCell();
+	int hCell = pos.HCell();
+    if (CellList[vCell][hCell]->HasElevator())
+    {
+        return CellList[vCell][hCell]->HasElevator();
+	}
+    else
+        return nullptr;
+}
+
+Card* Grid::HasCard(const CellPosition& pos) const
+{
+    int vCell = pos.VCell();
+    int hCell = pos.HCell();
+    if (CellList[vCell][hCell]->HasCard())
+    {
+        return (CellList[vCell][hCell]->HasCard());
+    }
+    else
+        return nullptr;
 }
 
 Elevator* Grid::GetNextElevator(const CellPosition & position)
@@ -160,11 +188,13 @@ void Grid::UpdateInterface() const
         string playersInfo = "";
         for (int i = 0; i < MaxPlayerCount; i++)
         {
-            PlayerList[i]->AppendPlayerInfo(playersInfo);
-            if (i < MaxPlayerCount - 1) playersInfo += ", ";
+            /*PlayerList[i]->AppendPlayerInfo(playersInfo);
+            if (i < MaxPlayerCount - 1) playersInfo += ", ";*/
+			int coins = PlayerList[i]->GetWallet();
+			int steps = PlayerList[i]->GetStepCount();
+            pOut->PrintPlayersInfo(i, coins, steps, currPlayerNumber);
         }
-        playersInfo += " | Turn = P" + to_string(currPlayerNumber);
-        pOut->PrintPlayersInfo(playersInfo);
+        /*playersInfo += " | Turn = P" + to_string(currPlayerNumber);*/
     }
 }
 

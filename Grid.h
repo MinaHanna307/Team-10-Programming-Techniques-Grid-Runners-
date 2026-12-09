@@ -15,6 +15,12 @@ class Elevator;
 class Card;
 class Player;
 
+enum ObjectType
+{
+    ELEVATOR,
+    CARD
+};
+
 class Grid
 {
     Output* pOut;
@@ -29,7 +35,6 @@ class Grid
 
 public:
     Grid(Input * pIn, Output * pOut);
-    ~Grid();
 
     // Adding/Removing GameObjects
     Cell* AddObjectToCell(GameObject * pNewObject);

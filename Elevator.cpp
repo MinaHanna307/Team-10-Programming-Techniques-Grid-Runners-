@@ -130,7 +130,7 @@ void Elevator::AddTargetElevatorCell(Cell* c)
         actualNumofConnectedElevators++;
 	}
 }
-const Cell** Elevator::getTargetElevatorsCells() const
+const Cell* const* Elevator::getTargetElevatorsCells() const
 {
     return targetElevatorsCells;
 }

@@ -29,7 +29,8 @@ void AddCardAction::getValidCell(CellPosition& pos)
 	{
 		int x = -1; int y = -1;
 		pIn->GetPointClicked(x, y);
-		if (pIn->IsCancel(x, y))
+		ActionType actType = pIn->GetUserAction();
+		if (actType == CANCEL)
 		{
 			CancelAction();
 			return;

@@ -38,6 +38,11 @@ int Player::GetTurnCount() const
 	return turnCount;
 }
 
+int Player::GetStepCount() const
+{
+	return stepCount;
+}
+
 // ====== Drawing Functions ======
 
 void Player::Draw(Output* pOut) const
