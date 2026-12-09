@@ -43,6 +43,11 @@ int Player::GetStepCount() const
 	return stepCount;
 }
 
+void Player::IncStepCount(int stepCount)
+{
+	Player::stepCount += stepCount;
+}
+
 // ====== Drawing Functions ======
 
 void Player::Draw(Output* pOut) const

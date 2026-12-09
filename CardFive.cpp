@@ -1,1 +1,55 @@
 #include "CardFive.h"
+
+CardFive::CardFive(const CellPosition& pos) : Card(pos)
+{
+	CardFive::stepCount = 0;
+}
+
+CardFive::~CardFive()
+{
+}
+
+void CardFive::Draw(Output* pOut) const {
+	pOut->DrawCell(position, 5);
+}
+
+void CardFive::Apply(Grid* pGrid, Player* pPlayer) {
+	int current = pPlayer->GetCell()->GetCellPosition().GetCellNum();
+	int newCellNum = current + stepCount;
+    CellPosition newPos(newCellNum);
+	pGrid->UpdatePlayerCell(pPlayer, newPos);
+    pPlayer->IncStepCount(stepCount);
+}
+
+void CardFive::Save(ofstream& OutFile) {
+	OutFile << "5" << " " << position.GetCellNum() << " " << stepCount << endl;
+}
+
+void CardFive::Load(ifstream& InFile) {
+	InFile >> stepCount;
+}
+
+void CardFive::ReadCardParameters(Grid* pGrid) {
+    Input* pIn = pGrid->GetInput();
+    Output* pOut = pGrid->GetOutput();
+
+    pOut->PrintMessage("New CardFive: Enter amount of steps to move the landing player forward...");
+	int pos = position.GetCellNum();
+    do {
+        ActionType actType = pIn->GetUserAction();
+        if (actType == CANCEL)
+        {
+            CancelAction();
+            return;
+        }
+        pOut->PrintMessage("Invalid amount! Enter a positive integer value that doesn't move the player off the grid...");
+        stepCount = pIn->GetInteger(pOut);
+    } while (stepCount <= 0 || stepCount > (99 - pos));
+
+    pOut->ClearStatusBar();
+}
+
+void CardFive::CancelAction()
+{
+    stepCount = 0;
+}
