@@ -64,6 +64,7 @@ public:
 
     // File Persistence Delegation (No encapsulation breach)
     void SaveAll(ofstream & OutFile, ObjectType ObT) ;
+    void ClearGrid();
 
     // ========= User Interface Functions =========
 

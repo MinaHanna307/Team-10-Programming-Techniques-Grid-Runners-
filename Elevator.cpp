@@ -2,17 +2,21 @@
 #include "Player.h"
 #include <cstdlib>
 
+int Elevator::ElevatorCount = 0; // Initialize the static counter
+
 Elevator::Elevator(const CellPosition& elevatorPos)
     : GameObject(elevatorPos)
 {
     targetElevatorsCells = new Cell* [4];
     actualNumofConnectedElevators = 0;
     gameObjectCell = NULL;
+	ElevatorCount++;
 } 
 
 Elevator::~Elevator()
 {
 	delete[] targetElevatorsCells;
+	ElevatorCount--;
 }
 
 void Elevator::Draw(Output* pOut) const
@@ -90,17 +94,15 @@ void Elevator::Save(ofstream& OutFile)
 }
 void Elevator::Load(ifstream& InFile)
 {
-    int sourceCellNum = 0;
     int actualNumofConnectedElevators = 0;
 
-    if (InFile >> sourceCellNum >> actualNumofConnectedElevators) {
-        gameObjectCell->GetCellPosition().GetCellPositionFromNum(sourceCellNum);
+    if (InFile >> actualNumofConnectedElevators) {
 
         // Clean up any existing array before allocating a new one
         delete[] targetElevatorsCells;
         targetElevatorsCells = nullptr;
 
-        if (actualNumofConnectedElevators > 0) {
+        if (actualNumofConnectedElevators > 0 && actualNumofConnectedElevators <= 4) {
             targetElevatorsCells = new Cell * [actualNumofConnectedElevators]; // Match your actual cell pointer type
 
             for (int i = 0; i < actualNumofConnectedElevators; i++) {
@@ -110,16 +112,22 @@ void Elevator::Load(ifstream& InFile)
                 }
                 else {
                     // Handle unexpected/corrupt file data early
-                    actualNumofConnectedElevators = i;
-                    break;
+                    Elevator::actualNumofConnectedElevators = i;
+                   break;
                 }
             }
+			Elevator::actualNumofConnectedElevators = actualNumofConnectedElevators;
         }
     }
 }
 int Elevator::getActualNumofConnectedElevators() const
 {
     return actualNumofConnectedElevators;
+}
+
+int Elevator::getElevatorCount()
+{
+    return ElevatorCount;
 }
 
 void Elevator::AddTargetElevatorCell(Cell* c)

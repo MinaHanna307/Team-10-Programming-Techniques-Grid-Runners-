@@ -29,8 +29,14 @@ CellPosition Cell::GetCellPosition() const
 
 bool Cell::SetGameObject(GameObject * pGObj)
 {
-	if (pGameObject != NULL) // Cell already contains an object
-		return false;        // Do NOT add and return false
+	if (pGameObject != NULL) {		// Cell already contains an object
+		if (pGObj == NULL) {        // Removes the object if pGObj is NULL
+			delete pGameObject;
+			pGameObject = NULL;
+			return true;
+		}
+		return false;				// Do NOT add and return false
+	}
 
 	pGameObject = pGObj;
 	return true;

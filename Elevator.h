@@ -9,6 +9,7 @@ class Elevator : public GameObject
     Cell** targetElevatorsCells; // Connected target elevator cells (1 to 4)
     int actualNumofConnectedElevators;
     int groupNo;
+	static int ElevatorCount; // Static counter for elevators
 
 public:
     Elevator(const CellPosition& elevatorPos);
@@ -18,7 +19,7 @@ public:
 
     const Cell* const* getTargetElevatorsCells() const;
     int getActualNumofConnectedElevators() const;
-
+    static int getElevatorCount();
 
     virtual void Draw(Output* pOut) const override;
     virtual void Apply(Grid* pGrid, Player* pPlayer) override;

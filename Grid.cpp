@@ -118,6 +118,16 @@ void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
     }
 }
 
+void Grid::ClearGrid()
+{
+    for (int i = 0; i < NumVerticalCells; i++) {
+        for (int j = 0; j < NumHorizontalCells; j++) {
+            CellPosition pos(i, j);
+            RemoveObjectFromCell(pos);
+        }
+    }
+}
+
 Elevator* Grid::HasElevator(const CellPosition& pos) const
 {
 	int vCell = pos.VCell();
