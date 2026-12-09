@@ -61,6 +61,26 @@ void OpenGridAction::Execute() {
 			card->Load(InFile);
 			pGrid->AddObjectToCell(card);
 			break;
+		case 3:
+			card = new CardThree(pos);
+			card->Load(InFile);
+			pGrid->AddObjectToCell(card);
+			break;
+		case 4:
+			card = new CardFour(pos);
+			card->Load(InFile);
+			pGrid->AddObjectToCell(card);
+			break;
+		case 5:
+			card = new CardFive(pos);
+			card->Load(InFile);
+			pGrid->AddObjectToCell(card);
+			break;
+		case 6:
+			card = new CardSix(pos);
+			card->Load(InFile);
+			pGrid->AddObjectToCell(card);
+			break;
 		}
 	}
 	InFile.close();

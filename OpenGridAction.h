@@ -10,6 +10,10 @@
 #include "Card.h"
 #include "CardOne.h"
 #include "CardTwo.h"
+#include "CardThree.h"
+#include "CardFour.h"
+#include "CardFive.h"
+#include "CardSix.h"
 
 class OpenGridAction : public Action
 {

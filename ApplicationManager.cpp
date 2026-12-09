@@ -4,7 +4,9 @@
 // Actions Includes
 #include "AddElevatorAction.h"
 #include "AddCardAction.h"
-
+#include "SaveGridAction.h"
+#include "OpenGridAction.h"
+#include "RollDiceAction.h"
 
 ApplicationManager::ApplicationManager()
 {
@@ -58,7 +60,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		break;
 
 	case ROLL_DICE:
-		pOut->PrintMessage("Action: ROLL_DICE selected.");
+		pAct = new RollDiceAction(this);
 		break;
 
 	case INPUT_DICE_VALUE:
@@ -70,11 +72,11 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		break;
 
 	case LOAD_GRID:
-		pOut->PrintMessage("Action: LOAD_GRID selected.");
+		pAct = new OpenGridAction(this);
 		break;
 
 	case SAVE_GRID:
-		pOut->PrintMessage("Action: SAVE_GRID selected.");
+		pAct = new SaveGridAction(this);
 		break;
 
 	case COPY:
