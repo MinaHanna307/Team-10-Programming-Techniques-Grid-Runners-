@@ -31,16 +31,23 @@ void EditCardAction::getValidCell(CellPosition& pos)
 		pIn->GetPointClicked(x, y);
 		if (pIn->IsCancel(x, y))
 		{
-			CancelAction();
+			
 			return;
 		}
-		if (pos.IsValidCell() && pGrid->HasCard(pos)!=nullptr) {
-			CellPosition p(x, y);
-			pos = p;
-			return;
+		if (!pos.IsValidCell() ) {
+			pGrid->PrintErrorMessage("Error: Can not edit a card off the grid! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+			continue;
+			
+			
 		}
+		if( pGrid->HasCard(pos) == nullptr){
+			pGrid->PrintErrorMessage("Error: Can not edit a cell with no card! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+			continue;
 
 
+		}
+		
+		valid = true;
 
 
 	}
@@ -63,11 +70,28 @@ void EditCardAction::ReadActionParameters()
 
 	// 2- Read a correct "cardPosition" parameter (its cell position) and set its data member, of course you have to use EditCardAction::getValidCell()
 	CellPosition pos = pIn->GetCellClicked(); //Getting the Cellposition from users click
-
-	pOut->PrintMessage("Click on the source to edit");
+	
+	pGrid->PrintErrorMessage("Click on the Card to edit");
 	EditCardAction::getValidCell(pos);
 	
-	
+	if (pos.IsValidCell()) {
+		cardPosition = pos;
+		pOut->PrintMessage("What Card do you want to turn it to ");
+		int check = pIn->GetInteger(pOut);
+		if (check > 0 && check < 14) cardNumber = check;
+		else
+		{
+			bool valid = true;
+			while (valid) {
+				pGrid->PrintErrorMessage("Enter a valid number 1:13");
+				int check2 = pIn->GetInteger(pOut);
+				if (check2 > 0 && check2 < 14) {
+					cardNumber = check2;
+					valid = false;
+				}
+			}
+		}
+	}
 	// 4- Clear status bar
 	pOut->ClearStatusBar();
 }
@@ -101,8 +125,8 @@ void EditCardAction::Execute()
 		pCard = new CardTwo(cardPosition);
 		break;
 	default:
-		pOut->PrintMessage("Card is Uneditable");
-		CancelAction();
+		pGrid->PrintErrorMessage("Card is Uneditable");
+		
 		return;
 	}
 
