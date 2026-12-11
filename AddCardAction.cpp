@@ -143,3 +143,7 @@ void AddCardAction::Execute()
 	// Here, the card is created and added to the GameObject of its Cell, so we finished executing the AddCardAction
 
 }
+void AddCardAction::CancelAction() {
+	cardNumber = 0;
+
+}
