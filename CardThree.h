@@ -1,17 +1,20 @@
 #pragma once
-#include "Card.h"
-using namespace std;
 
+#include "Card.h"
+
+// CardThree Summary: Forces the landing GridRunner to lose their next 2 execution turns.
 class CardThree : public Card
 {
-public:
-	CardThree(const CellPosition& pos);
-	virtual ~CardThree();
-	virtual void Draw(Output* pOut) const;
-	virtual void Apply(Grid* pGrid, Player* pPlayer);
-	virtual void Save(ofstream& OutFile);
-	virtual void Load(ifstream& InFile);
-	virtual void ReadCardParameters(Grid* pGrid);
-	void CancelAction();
-};
+   
 
+public:
+    CardThree(const CellPosition& pos);
+    virtual ~CardThree();
+
+    virtual void ReadCardParameters(Grid* pGrid) override;
+    virtual void Apply(Grid* pGrid, Player* pPlayer) override;
+    virtual void Draw(Output* pOut) const; // Osama Added This . "I don't know if this permissible".
+    virtual void Save(ofstream& OutFile) override;
+    virtual void Load(ifstream& InFile) override;
+
+};
