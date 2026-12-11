@@ -18,6 +18,6 @@ public:
 	virtual void Execute(); //Edits Card Object of the specific Card Number
 							// and Reads the Parameters of This Card Number (if any)
 							// then Sets this Card Object to GameObject Pointer of its Cell
-	virtual void CancelAction();
+	
 	virtual ~EditCardAction(); // A Virtual Destructor
 };
