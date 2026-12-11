@@ -42,6 +42,14 @@ int Player::GetStepCount() const
 {
 	return stepCount;
 }
+void Player::SetStepCount(int StepCount)
+{
+	stepCount = StepCount;
+}
+
+void Player::SetTurnCount(int TurnCount) {
+	turnCount = TurnCount;
+}
 
 void Player::IncStepCount(int stepCount)
 {
