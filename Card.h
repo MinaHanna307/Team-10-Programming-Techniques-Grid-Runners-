@@ -12,7 +12,7 @@ public:
     Card(const CellPosition & pos);
     virtual ~Card();
 	static int GetCardCount(); // Returns the current number of Card objects in the grid
-    virtual void ReadCardParameters(Grid * pGrid);
+    virtual void ReadCardParameters(Grid * pGrid)=0;
 	 virtual void Draw(Output* pOut) const =0;
 
 };

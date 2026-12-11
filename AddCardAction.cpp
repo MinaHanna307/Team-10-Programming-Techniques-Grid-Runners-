@@ -31,22 +31,23 @@ void AddCardAction::getValidCell(CellPosition& pos)
 	bool valid = false;
 	while (!valid)
 	{
-		int x = -1; int y = -1;
-		pIn->GetPointClicked(x, y);
+		
 		ActionType actType = pIn->GetUserAction();
+		pos = pIn->GetCellClicked();
 		if (actType == CANCEL)
 		{
 			CancelAction();
 			return;
 		}
-		if (pos.IsValidCell() && pos.GetCellNum() != 1 && pos.GetCellNum() != 99) {
-			CellPosition p(x, y);
-			pos = p;
-			return;
+		if (!pos.IsValidCell() ) {
+			pGrid->PrintErrorMessage("Error: Can add a card off the grid! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+			continue;
 		}
-
-
-
+		if (pos.GetCellNum() == 1 || pos.GetCellNum() == 99) {
+			pGrid->PrintErrorMessage("Error: Card can't be in cells 1 or 99! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+			continue;
+		}
+		valid = true;
 
 	}
 
@@ -67,23 +68,27 @@ void AddCardAction::ReadActionParameters()
 		Input* pIn = pGrid->GetInput();
 
 	// 2- Read a correct "cardPosition" parameter (its cell position) and set its data member, of course you have to use AddCardAction::getValidCell()
-		CellPosition pos = pIn->GetCellClicked(); //Getting the Cellposition from users click
+		pOut->PrintMessage("Select a Cell");
+		CellPosition pos (-1,-1); //Getting the Cellposition from users click
 		
 		AddCardAction::getValidCell(pos);
 	
 	// 3- Read a correct "cardNumber" parameter and set its data member
-		pOut->PrintMessage("Enter Card Number");
-		int check =pIn->GetInteger(pOut);
-		if (check > 0 && check < 14) cardNumber = check;
-		else
-		{
-			bool valid = true;
-			while (valid) {
-				pOut->PrintMessage("Enter a valid number 1:13");
-				int check2 = pIn->GetInteger(pOut);
-				if (check2 > 0 && check2 < 14) {
-					cardNumber = check2;
-					valid = false;
+		if (pos.IsValidCell()) {
+			cardPosition = pos;
+			pOut->PrintMessage("Enter Card Number");
+			int check = pIn->GetInteger(pOut);
+			if (check > 0 && check < 14) cardNumber = check;
+			else
+			{
+				bool valid = true;
+				while (valid) {
+					pOut->PrintMessage("Enter a valid number 1:13");
+					int check2 = pIn->GetInteger(pOut);
+					if (check2 > 0 && check2 < 14) {
+						cardNumber = check2;
+						valid = false;
+					}
 				}
 			}
 		}
