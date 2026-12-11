@@ -85,6 +85,14 @@ Player* Grid::GetCurrentPlayer() const
     return PlayerList[currPlayerNumber];
 }
 
+int Grid::GetCurrentPlayernum() const {
+    return currPlayerNumber;
+}
+
+void Grid::SetCurrentPlayernum(int p) {
+    currPlayerNumber = p;
+}
+
 void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
 {
     for (int i = NumVerticalCells - 1; i >= 0; i--)
@@ -93,63 +101,27 @@ void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
         {
             switch (ObT)
             {
-            case ELEVATOR:
-            {
-                Elevator* pElevator = dynamic_cast<Elevator*>(CellList[i][j]->GetGameObject());
-                if (pElevator)
+            case ELEVATOR: {
+                Elevator* pObj = dynamic_cast<Elevator*>(CellList[i][j]->GetGameObject());
+                if (pObj)
                 {
-                    pElevator->Save(OutFile);
+                    pObj->Save(OutFile);
                 }
                 break;
             }
             case CARD:
             {
-                Card* pCard = dynamic_cast<Card*>(CellList[i][j]->GetGameObject());
-                if (pCard)
+                Card* pObj = dynamic_cast<Card*>(CellList[i][j]->GetGameObject());
+                if (pObj)
                 {
-                    pCard->Save(OutFile);
+                    pObj->Save(OutFile);
                 }
                 break;
-            }
-            default:
+            }default:
                 break;
             }
         }
     }
-}
-
-void Grid::ClearGrid()
-{
-    for (int i = 0; i < NumVerticalCells; i++) {
-        for (int j = 0; j < NumHorizontalCells; j++) {
-            CellPosition pos(i, j);
-            RemoveObjectFromCell(pos);
-        }
-    }
-}
-
-Elevator* Grid::HasElevator(const CellPosition& pos) const
-{
-	int vCell = pos.VCell();
-	int hCell = pos.HCell();
-    if (CellList[vCell][hCell]->HasElevator())
-    {
-        return CellList[vCell][hCell]->HasElevator();
-	}
-    else
-        return nullptr;
-}
-
-Card* Grid::HasCard(const CellPosition& pos) const
-{
-    int vCell = pos.VCell();
-    int hCell = pos.HCell();
-    if (CellList[vCell][hCell]->HasCard())
-    {
-        return (CellList[vCell][hCell]->HasCard());
-    }
-    else
-        return nullptr;
 }
 
 Elevator* Grid::GetNextElevator(const CellPosition & position)
@@ -198,20 +170,33 @@ void Grid::UpdateInterface() const
         string playersInfo = "";
         for (int i = 0; i < MaxPlayerCount; i++)
         {
-            /*PlayerList[i]->AppendPlayerInfo(playersInfo);
-            if (i < MaxPlayerCount - 1) playersInfo += ", ";*/
-			int coins = PlayerList[i]->GetWallet();
-			int steps = PlayerList[i]->GetStepCount();
-            pOut->PrintPlayersInfo(i, coins, steps, currPlayerNumber);
+            PlayerList[i]->AppendPlayerInfo(playersInfo);
+            if (i < MaxPlayerCount - 1) playersInfo += ", ";
         }
-        /*playersInfo += " | Turn = P" + to_string(currPlayerNumber);*/
+        playersInfo += " | Turn = P" + to_string(currPlayerNumber);
+       // pOut->PrintPlayersInfo(playersInfo);
     }
 }
-
+void Grid::ClearGrid()
+{
+    for (int i = 0; i < NumVerticalCells; i++) {
+        for (int j = 0; j < NumHorizontalCells; j++) {
+            CellPosition pos(i, j);
+            RemoveObjectFromCell(pos);
+        }
+    }
+}
 void Grid::PrintErrorMessage(string msg)
 {
     pOut->PrintMessage(msg);
     int x, y;
     pIn->GetPointClicked(x, y);
     pOut->ClearStatusBar();
+}
+Elevator* Grid::HasElevator(const CellPosition& pos) const { 
+    return CellList[pos.VCell()][pos.HCell()]->HasElevator();
+}	
+Card* Grid::HasCard(const CellPosition& pos) const{
+    return CellList[pos.VCell()][pos.HCell()]->HasCard();
+
 }
