@@ -34,10 +34,12 @@ public:
 	///TODO: You can add setters and getters for data members here (if needed)
 	int GetStepCount() const;       // A getter for the stepCount
 	void IncStepCount(int stepCount); // Increases the stepCount on movement by the passed stepCount
+	void SetStepCount(int StepCount);
+	void SetTurnCount(int TurnCount);
+	
 	// ====== Drawing Functions ======
 
 	void Draw(Output* pOut) const;			// Draws the Player's Circle on its current cell
-
 	void ClearDrawing(Output* pOut) const;	// Clears the Player's Circle from its current cell
 
 	// ====== Game Functions ======
