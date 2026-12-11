@@ -7,7 +7,10 @@
 #include "SaveGridAction.h"
 #include "OpenGridAction.h"
 #include "RollDiceAction.h"
-
+#include "SwitchToDesignMode.h"
+#include "SwitchToPlayMode.h"
+#include "DeleteGameObjectAction.h"
+#include "EditCardAction.h"
 ApplicationManager::ApplicationManager()
 {
     pOut = new Output();
@@ -52,12 +55,14 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
     switch (ActType)
     {
 	case EDIT_CARD:
-		pOut->PrintMessage("Action: EDIT_CARD selected.");
+	
+    	pAct = new EditCardAction(this);
 		break;
 
 	case DELETE_OBJECT:
-		pOut->PrintMessage("Action: DELETE_OBJECT selected.");
-		break;
+	
+    	pAct = new DeleteGameObjectAction(this);
+    	break;
 
 	case ROLL_DICE:
 		pAct = new RollDiceAction(this);
@@ -98,14 +103,16 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
     case ADD_CARD:
         pAct = new AddCardAction(this);
         break;
-    case TO_PLAY_MODE:
-        pOut->CreatePlayModeToolBar();
-        pGrid->SetClipboard(NULL);
-        break;
+     case TO_PLAY_MODE:
+    	 pOut->CreatePlayModeToolBar();
+     	pGrid->SetClipboard(NULL);
+     	pAct = new SwitchToPlayModeAction(this);
+     	break;
 
-    case TO_DESIGN_MODE:
-        pOut->CreateDesignModeToolBar();
-        break;
+ 	case TO_DESIGN_MODE:
+    	 pOut->CreateDesignModeToolBar();
+     	pAct = new SwitchToDesignModeAction(this);
+     	break;
 
     case EXIT:
         break;
