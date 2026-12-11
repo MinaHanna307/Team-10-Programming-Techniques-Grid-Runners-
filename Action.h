@@ -21,7 +21,7 @@ public:
 
 	virtual void Execute() = 0;  // Executes action (code depends on action type so virtual)
 	
-
+	virtual void CancelAction() const;
 	virtual ~Action();  // Virtual Destructor
 };
 
