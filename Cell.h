@@ -26,7 +26,7 @@ public:
 	// ======= Setters and Getters Functions ======= 
 
 	CellPosition GetCellPosition() const;   // A getter for the "position" data member
-	
+	void SetCellPositionFromNum(int pos); // A setter for the "position" data member
 	bool SetGameObject(GameObject * pGObj);	// A setter for pGameObject of the cell
 	                                        // It does NOT add the object and returns false if the cell already contains one
 	GameObject * GetGameObject() const;     // A getter for pGameObject of the cell

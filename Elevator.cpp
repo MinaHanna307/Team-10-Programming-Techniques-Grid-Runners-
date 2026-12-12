@@ -105,20 +105,18 @@ void Elevator::Load(ifstream& InFile)
         targetElevatorsCells = nullptr;
 
         if (actualNumofConnectedElevators > 0 && actualNumofConnectedElevators <= 4) {
-            targetElevatorsCells = new Cell * [actualNumofConnectedElevators]; // Match your actual cell pointer type
+            targetElevatorsCells = new Cell * [actualNumofConnectedElevators];
 
             for (int i = 0; i < actualNumofConnectedElevators; i++) {
                 int targetCellNum = 0;
                 if (InFile >> targetCellNum) {
-                    targetElevatorsCells[i]->GetCellPosition().GetCellPositionFromNum(targetCellNum);
+                    targetElevatorsCells[i]->SetCellPositionFromNum(targetCellNum);
                 }
                 else {
                     // Handle unexpected/corrupt file data early
-                    Elevator::actualNumofConnectedElevators = i;
                    break;
                 }
             }
-			Elevator::actualNumofConnectedElevators = actualNumofConnectedElevators;
         }
     }
 }

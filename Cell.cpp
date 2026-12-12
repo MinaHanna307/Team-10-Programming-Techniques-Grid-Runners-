@@ -27,6 +27,11 @@ CellPosition Cell::GetCellPosition() const
 	return position;
 }
 
+void Cell::SetCellPositionFromNum(int pos)
+{
+	position.GetCellPositionFromNum(pos);
+}
+
 bool Cell::SetGameObject(GameObject * pGObj)
 {
 	if (pGameObject != NULL) {		// Cell already contains an object
