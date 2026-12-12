@@ -45,3 +45,7 @@ void CardOne::Load(ifstream & InFile)
 {
     InFile >> walletAmount;
 }
+int CardOne::getCardNum() const 
+{
+    return 1;
+}

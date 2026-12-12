@@ -10,7 +10,7 @@ CardSix::~CardSix()
 }
 
 void CardSix::Draw(Output* pOut) const {
-    pOut->DrawCell(position, 5);
+    pOut->DrawCell(position, 6);
 }
 
 void CardSix::Apply(Grid* pGrid, Player* pPlayer) {
@@ -33,7 +33,7 @@ void CardSix::ReadCardParameters(Grid* pGrid) {
     Input* pIn = pGrid->GetInput();
     Output* pOut = pGrid->GetOutput();
 
-    pOut->PrintMessage("New CardFive: Enter amount of steps to move the landing player backward...");
+    pOut->PrintMessage("New CardSix: Enter amount of steps to move the landing player backward...");
     int pos = position.GetCellNum();
     do {
         ActionType actType = pIn->GetUserAction();
@@ -52,4 +52,8 @@ void CardSix::ReadCardParameters(Grid* pGrid) {
 void CardSix::CancelAction()
 {
     stepCount = 0;
+}
+int CardSix::getCardNum() const
+{
+    return 6;
 }

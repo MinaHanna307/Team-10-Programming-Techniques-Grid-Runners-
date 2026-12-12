@@ -14,5 +14,7 @@ public:
 	virtual void Load(ifstream& InFile);
 	virtual void ReadCardParameters(Grid* pGrid);
 	void CancelAction();
+	virtual int getCardNum() const;
+
 };
 

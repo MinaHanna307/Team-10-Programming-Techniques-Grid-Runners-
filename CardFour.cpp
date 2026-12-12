@@ -37,3 +37,7 @@ void CardFour::Load(ifstream& InFile)
 
 }
 void CardFour::ReadCardParameters(Grid* pGrid) {}
+int CardFour::getCardNum() const
+{
+    return 4;
+}

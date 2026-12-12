@@ -37,14 +37,22 @@ void AddCardAction::getValidCell(CellPosition& pos)
 		if (actType == CANCEL)
 		{
 			CancelAction();
+			pGrid->PrintErrorMessage(" Add Card is canceled ");
 			return;
 		}
+		//General Validation
 		if (!pos.IsValidCell() ) {
-			pGrid->PrintErrorMessage("Error: Can add a card off the grid! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+			pGrid->PrintErrorMessage("Error: Can't add a card off the grid! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
 			continue;
 		}
-		if (pos.GetCellNum() == 1 || pos.GetCellNum() == 99) {
+		//The Validation of Cell Restiction Rule : Card can not be placed in cells 1 and 99
+		if (pos.GetCellNum() == 1 || pos.GetCellNum() == 99) { 
 			pGrid->PrintErrorMessage("Error: Card can't be in cells 1 or 99! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+			continue;
+		}
+		//The Validation of Empty Cell: Can't add a card to a cell that already has a card or an elevator
+		if (pGrid->HasCard(pos) || pGrid->HasElevator(pos)) {
+			pGrid->PrintErrorMessage("Error: Cell is not empty! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
 			continue;
 		}
 		valid = true;
@@ -74,7 +82,7 @@ void AddCardAction::ReadActionParameters()
 		AddCardAction::getValidCell(pos);
 	
 	// 3- Read a correct "cardNumber" parameter and set its data member
-		if (pos.IsValidCell()) {
+		if (pos.IsValidCell()) { //Checking if the cell is correct (in case Cancel is chosen)
 			cardPosition = pos;
 			pOut->PrintMessage("Enter Card Number");
 			int check = pIn->GetInteger(pOut);

@@ -31,3 +31,7 @@ void CardThree::Load(ifstream& InFile)
 }
 void CardThree::ReadCardParameters(Grid* pGrid) {}
 
+int CardThree::getCardNum() const
+{
+    return 3;
+}

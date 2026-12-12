@@ -53,3 +53,7 @@ void CardFive::CancelAction()
 {
     stepCount = 0;
 }
+int CardFive::getCardNum() const
+{
+    return 5;
+}

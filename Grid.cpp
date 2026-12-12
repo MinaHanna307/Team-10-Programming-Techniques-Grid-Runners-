@@ -3,6 +3,10 @@
 #include "GameObject.h"
 #include "Elevator.h"
 #include "Card.h"
+#include "CardOne.h"
+#include "CardTwo.h"
+#include "CardFive.h"
+#include "CardSix.h"
 #include "Player.h"
 
 Grid::Grid(Input * pIn, Output * pOut) : pIn(pIn), pOut(pOut), currPlayerNumber(0), Clipboard(NULL), endGame(false)

@@ -50,3 +50,7 @@ void CardTwo::Load(ifstream& InFile)
 {
     InFile >> walletAmount;
 }
+int CardTwo::getCardNum() const
+{
+    return 2;
+}

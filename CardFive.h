@@ -13,6 +13,7 @@ public:
 	virtual void Save(ofstream& OutFile);
 	virtual void Load(ifstream& InFile);
 	virtual void ReadCardParameters(Grid* pGrid);
+	virtual int getCardNum() const;
 	void CancelAction();
 };
 

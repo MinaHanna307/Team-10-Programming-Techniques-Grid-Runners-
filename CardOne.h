@@ -16,5 +16,6 @@ public:
     virtual void Draw(Output* pOut) const ; // Osama Added This . "I don't know if this permissible".
     virtual void Save(ofstream & OutFile) override;
     virtual void Load(ifstream & InFile) override;
-    
+    virtual int getCardNum() const ; 
+
 };
