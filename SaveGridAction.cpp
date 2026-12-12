@@ -30,13 +30,9 @@ void SaveGridAction::Execute() {
 		return;
 	}
 	OutFile << Elevator::getElevatorCount() << endl; // Save the counts of elevators and cards
-	for (int i = 0; i < Elevator::getElevatorCount(); i++) {
-		pGrid->SaveAll(OutFile, ELEVATOR);
-	}
+	pGrid->SaveAll(OutFile, ELEVATOR);
 	OutFile << endl << Card::GetCardCount() << endl;
-	for (int i = 0; i < Card::GetCardCount(); i++) {
-		pGrid->SaveAll(OutFile, CARD);
-	}
+	pGrid->SaveAll(OutFile, CARD);
 
 	OutFile.close();
 	pOut->PrintMessage("Grid saved successfully to " + path);
