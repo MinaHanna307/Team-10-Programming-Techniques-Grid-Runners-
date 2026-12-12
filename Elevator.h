@@ -10,7 +10,7 @@ class Elevator : public GameObject
     int actualNumofConnectedElevators;
     int groupNo;
 	static int ElevatorCount; // Static counter for elevators
-
+	static int GroupCount; // Static counter for elevator groups
 public:
     Elevator(const CellPosition& elevatorPos);
     virtual ~Elevator();

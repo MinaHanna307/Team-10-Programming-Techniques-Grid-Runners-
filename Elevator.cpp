@@ -3,7 +3,7 @@
 #include <cstdlib>
 
 int Elevator::ElevatorCount = 0; // Initialize the static counter
-
+int Elevator::GroupCount = 0; // Initialize the static counter for elevator groups
 Elevator::Elevator(const CellPosition& elevatorPos)
     : GameObject(elevatorPos)
 {
@@ -27,6 +27,8 @@ void Elevator::Draw(Output* pOut) const
 //TODO for Each elevator in the target elevators add the other Connected Elevators to the target elevator cells
 void Elevator::formElevatorsGroup()
 {
+	GroupCount++; // Increment the group count for each new group formed
+	Elevator::groupNo = GroupCount; // Assign the group number to the current elevator
     for (int i = 0; i < actualNumofConnectedElevators; i++)
     {
         Elevator* targetElevator = dynamic_cast<Elevator*>(targetElevatorsCells[i]->GetGameObject());
@@ -34,7 +36,7 @@ void Elevator::formElevatorsGroup()
         {
 			targetElevator->AddTargetElevatorCell(gameObjectCell); // Add the source elevator cell to the target elevator's list
 			targetElevator->groupNo = groupNo; // Set the group number of the target elevator to match the source elevator's group number
-            for (int j = 1; j < actualNumofConnectedElevators; j++)
+            for (int j = 0; j < actualNumofConnectedElevators; j++)
             {
                 if (targetElevator->gameObjectCell != targetElevatorsCells[j]) // Avoid adding itself
                 {
