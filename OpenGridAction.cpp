@@ -2,6 +2,8 @@
 
 OpenGridAction::OpenGridAction(ApplicationManager* pApp) : Action(pApp)
 {
+	path = ""; // Initialize the path to an empty string
+	Canceled = false;
 }
 
 void OpenGridAction::ReadActionParameters() {
@@ -11,18 +13,28 @@ void OpenGridAction::ReadActionParameters() {
 	Input* pIn = pGrid->GetInput();
 	// Prompt the user to enter a file name for opening the grid
 	pOut->PrintMessage("Enter the file name to open the grid (without extension): ");
+	if (pIn->GetUserAction() == CANCEL) {
+		pOut->ClearStatusBar();
+		CancelAction();
+		return;
+	}
 	string fileName = pIn->GetSrting(pOut);
 	// Append .txt extension to the file name
 	fileName += ".txt";
 	string path = "SavedGrids/" + fileName;
 	OpenGridAction::path = path; // Store the path for use in Execute()
 	pOut->ClearStatusBar();
+	Canceled = false; // Reset the Canceled flag for the next action
 }
 
 void OpenGridAction::Execute() {
 	Grid* pGrid = pManager->GetGrid();
 	Output* pOut = pGrid->GetOutput();
 	ReadActionParameters();
+	if (Canceled) {
+		pOut->PrintMessage("Action canceled. Grid not opened.");
+		return;
+	}
 	ifstream InFile(path);
 	if (!InFile) {
 		pGrid->PrintErrorMessage("Error: Could not open file for reading. Please try again.");
@@ -86,6 +98,10 @@ void OpenGridAction::Execute() {
 	InFile.close();
 	pOut->PrintMessage("Grid opened successfully from " + path);
 	pOut->ClearStatusBar();
+}
+
+void OpenGridAction::CancelAction() {
+	Canceled = true;
 }
 
 OpenGridAction::~OpenGridAction()

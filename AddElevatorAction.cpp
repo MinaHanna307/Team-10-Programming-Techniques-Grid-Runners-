@@ -89,6 +89,7 @@ void AddElevatorAction::ReadActionParameters()
     startPos = pos;
     if (startPos.VCell() == -1 && startPos.HCell() == -1) // Check if action was canceled
     {
+        pOut->ClearStatusBar();
         return;
     }
     // 2. Read a correct number of connected exit target elevators (1 to 4)
