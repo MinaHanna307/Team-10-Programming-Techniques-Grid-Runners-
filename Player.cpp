@@ -24,7 +24,9 @@ Cell* Player::GetCell() const
 
 void Player::SetWallet(int wallet)
 {
-	this->wallet = wallet;
+	if (wallet<1000 && wallet > -100) {
+		this->wallet = wallet;
+	}
 	// Make any needed validations
 }
 
@@ -62,9 +64,9 @@ void Player::Draw(Output* pOut) const
 {
 	color playerColor = UI.PlayerColors[playerNum];
 
-
+	
 	///TODO: use the appropriate output function to draw the player with "playerColor"
-
+	pOut->DrawPlayer(pCell->GetCellPosition(), playerNum, playerColor);
 }
 
 void Player::ClearDrawing(Output* pOut) const
@@ -73,6 +75,7 @@ void Player::ClearDrawing(Output* pOut) const
 	
 	
 	///TODO: use the appropriate output function to draw the player with "cellColor" (to clear it)
+	pOut->DrawPlayer(pCell->GetCellPosition(), playerNum, cellColor);
 
 }
 
