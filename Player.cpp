@@ -53,6 +53,21 @@ void Player::SetTurnCount(int TurnCount) {
 	turnCount = TurnCount;
 }
 
+int Player::GetCoins() const
+{
+	return wallet;
+}
+
+void Player::SetCoins(int coins) 
+{
+	wallet = coins;
+}
+
+void Player::IncTurnCount()
+{
+	Player::turnCount += 1;
+}
+
 void Player::IncStepCount(int stepCount)
 {
 	Player::stepCount += stepCount;
@@ -91,21 +106,42 @@ void Player::Move(Grid * pGrid, int diceNumber)
 
 
 	// 1- Increment the turnCount because calling Move() means that the player has rolled the dice once
-	
+	IncTurnCount();
+
 	// 2- Check the turnCount to know if the wallet recharge turn comes (recharge wallet instead of move)
 	//    If yes, recharge wallet and reset the turnCount and return from the function (do NOT move)
-	
+	if (GetTurnCount() == 3)
+	{
+		SetWallet(GetWallet() + 10*diceNumber); // Recharge wallet
+		SetTurnCount(0); // Reset turn count
+		return;
+	}
+
 	// 3- Set the justRolledDiceNum with the passed diceNumber
+		justRolledDiceNum = diceNumber;
 
 	// 4- Get the player current cell position, say "pos", and add to it the diceNumber (update the position)
 	//    Using the appropriate function of CellPosition class to update "pos"
+		CellPosition pos = GetCell()->GetCellPosition();
+		pos.AddCellNum(diceNumber);
+		SetCell(pGrid->GetCellFromPosition(pos)); // Update the player's cell pointer to the new cell
 
 	// 5- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed position, "pos" (the updated one)
 	//    the importance of this function is that it Updates the pCell pointer of the player and Draws it in the new position
+		pGrid->UpdatePlayerCell(this, pos);
 
 	// 6- Apply() the game object of the reached cell (if any)
+		GameObject* pObj = GetCell()->GetGameObject();
+		if (pObj)
+		{
+			pObj->Apply(pGrid, this);
+		}
 
 	// 7- Check if the player reached the end cell of the whole game, and if yes, Set end game with true: pGrid->SetEndGame(true)
+		if (GetCell()->GetCellPosition().GetCellNum() == NumVerticalCells * NumHorizontalCells - 1)
+		{
+			pGrid->SetEndGame(true);
+		}
 
 }
 
@@ -114,4 +150,14 @@ void Player::AppendPlayerInfo(string & playersInfo) const
 	playersInfo += "P" + to_string(playerNum) + "(" ;
 	playersInfo += to_string(wallet) + ", ";
 	playersInfo += to_string(turnCount) + ")";
+}
+
+void Player::ResetPlayer(Grid* pGrid)
+{
+	stepCount = 0;
+	wallet = 100;
+	turnCount = 0;
+	CellPosition pos(0, 0);
+	SetCell(pGrid->GetCellFromPosition(pos));
+	pGrid->UpdatePlayerCell(this, pos);
 }

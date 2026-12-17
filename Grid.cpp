@@ -97,6 +97,15 @@ void Grid::SetCurrentPlayernum(int p) {
     currPlayerNumber = p;
 }
 
+Cell* Grid::GetCellFromPosition(CellPosition position) const
+{
+    if (position.IsValidCell())
+    {
+        return CellList[position.VCell()][position.HCell()];
+    }
+    return nullptr;
+}
+
 void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
 {
     for (int i = NumVerticalCells - 1; i >= 0; i--)

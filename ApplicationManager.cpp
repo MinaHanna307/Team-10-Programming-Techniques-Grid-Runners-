@@ -11,6 +11,8 @@
 #include "SwitchToPlayMode.h"
 #include "DeleteGameObjectAction.h"
 #include "EditCardAction.h"
+#include "InputDiceValue.h"
+#include "NewGame.h"
 ApplicationManager::ApplicationManager()
 {
     pOut = new Output();
@@ -69,12 +71,12 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		break;
 
 	case INPUT_DICE_VALUE:
-		pOut->PrintMessage("Action: INPUT_DICE_VALUE selected.");
-		break;
+        pAct = new InputDiceValue(this);	
+        break;
 
 	case NEW_GAME:
-		pOut->PrintMessage("Action: NEW_GAME selected.");
-		break;
+        pAct = new NewGame(this);	
+        break;
 
 	case LOAD_GRID:
 		pAct = new OpenGridAction(this);

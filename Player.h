@@ -33,10 +33,12 @@ public:
 
 	///TODO: You can add setters and getters for data members here (if needed)
 	int GetStepCount() const;       // A getter for the stepCount
-	void IncStepCount(int stepCount); // Increases the stepCount on movement by the passed stepCount
-	
+	void IncStepCount(int stepCount); // Increases the stepCount on movement by the passed stepCount	
 	void SetStepCount(int StepCount);
 	void SetTurnCount(int TurnCount);
+	int GetCoins() const;
+	void SetCoins(int coins); 
+	void IncTurnCount(); // Increases the turnCount on each dice roll by the passed turnCount
 	
 	// ====== Drawing Functions ======
 
@@ -52,5 +54,8 @@ public:
 	void AppendPlayerInfo(string & playersInfo) const; // Appends player's info to the input string, 
 	                                                   // for example: P0(wallet, turnCount)
 
+	void ResetPlayer(Grid* pGrid); // Resets the player's wallet, stepCount, turnCount, and position to the initial state
+
+	
 };
 
