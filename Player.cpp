@@ -122,6 +122,7 @@ void Player::Move(Grid * pGrid, int diceNumber)
 
 	// 4- Get the player current cell position, say "pos", and add to it the diceNumber (update the position)
 	//    Using the appropriate function of CellPosition class to update "pos"
+		this->SetStepCount(this->GetStepCount() + 1);
 		CellPosition pos = GetCell()->GetCellPosition();
 		pos.AddCellNum(diceNumber);
 	// 5- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed position, "pos" (the updated one)

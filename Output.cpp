@@ -171,6 +171,10 @@ void Output::PrintMessage(string msg) const
 //TODO
 void Output::PrintPlayersInfo(int PIndex, int coins, int steps, int turn)
 {
+	if (PIndex == 0) {
+		pWind->SetBrush(BLACK);
+		pWind->DrawRectangle(UI.width - 500, 0, UI.width, 56);
+	}
 	pWind->SetPen(UI.PlayerInfoColor);
 	pWind->SetFont(16, BOLD, BY_NAME, "Consolas");
 	string pIndex = to_string(PIndex);

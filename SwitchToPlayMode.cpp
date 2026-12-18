@@ -18,9 +18,8 @@ void SwitchToPlayModeAction::Execute()
 		temp->SetStepCount(0);
 
 		pGrid->AdvanceCurrentPlayer();
-	
 	}
-
+	pGrid->SetCurrentPlayernum(0);
 }// Switches To Play Mode
 SwitchToPlayModeAction:: ~SwitchToPlayModeAction() 
 {
