@@ -12,10 +12,7 @@ void SwitchToPlayModeAction::Execute()
 	for (int i = 0; i < MaxPlayerCount; i++) {
 	
 		Player* temp = pGrid->GetCurrentPlayer();
-		pGrid->UpdatePlayerCell(temp, 1);
-		temp->SetWallet(100);
-		temp->SetTurnCount(0);
-		temp->SetStepCount(0);
+		temp->ResetPlayer(pGrid);
 
 		pGrid->AdvanceCurrentPlayer();
 	}
