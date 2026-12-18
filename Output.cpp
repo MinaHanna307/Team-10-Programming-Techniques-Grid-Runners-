@@ -173,7 +173,8 @@ void Output::PrintPlayersInfo(int PIndex, int coins, int steps, int turn)
 {
 	if (PIndex == 0) {
 		pWind->SetBrush(BLACK);
-		pWind->DrawRectangle(UI.width - 500, 0, UI.width, 56);
+		pWind->SetPen(BLACK);
+		pWind->DrawRectangle(UI.width - 500, 0, UI.width, 52);
 	}
 	pWind->SetPen(UI.PlayerInfoColor);
 	pWind->SetFont(16, BOLD, BY_NAME, "Consolas");
@@ -183,6 +184,7 @@ void Output::PrintPlayersInfo(int PIndex, int coins, int steps, int turn)
 	string Current = "Current Turn: P" + to_string(turn);
 	pWind->DrawString(UI.width - 450 + 110 * PIndex, 0, Coins);
 	pWind->DrawString(UI.width - 450 + 110 * PIndex, 18, Steps);
+	pWind->SetPen(UI.PlayerColors[turn]);
 	pWind->DrawString(UI.width - 450, 36, Current);
 }
 
