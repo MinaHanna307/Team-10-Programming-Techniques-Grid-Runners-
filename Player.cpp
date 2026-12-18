@@ -7,6 +7,8 @@ Player::Player(Cell * pCell, int playerNum) : stepCount(0), wallet(100), playerN
 	this->pCell = pCell;
 	this->turnCount = 0;
 	this->justRolledDiceNum = 0;
+	previousskipturn = 0;  
+	skipturn = 0;
 	// Make all the needed initialization or validations
 }
 
@@ -120,6 +122,11 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		return;
 	}
 
+	if (GetWallet() < 1)
+	{
+		return;
+	}
+
 	// 3- Set the justRolledDiceNum with the passed diceNumber
 		justRolledDiceNum = diceNumber;
 		
@@ -132,13 +139,14 @@ void Player::Move(Grid * pGrid, int diceNumber)
 			skipturn -= 1;
 		}
 		else {
-			previousskipturn = 0;
-			this->SetStepCount(this->GetStepCount() + 1);
+			previousskipturn = 0; 
+			this->SetStepCount(this->GetStepCount() + diceNumber);
 			CellPosition pos = GetCell()->GetCellPosition();
 			pos.AddCellNum(diceNumber);
 			// 5- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed position, "pos" (the updated one)
 			//    the importance of this function is that it Updates the pCell pointer of the player and Draws it in the new position
 			pGrid->UpdatePlayerCell(this, pos);
+		//
 		}
 	// 6- Apply() the game object of the reached cell (if any)
 		GameObject* pObj = GetCell()->GetGameObject();
@@ -167,6 +175,8 @@ void Player::ResetPlayer(Grid* pGrid)
 	stepCount = 0;
 	wallet = 100;
 	turnCount = 0;
+	previousskipturn = 0;  	
+	skipturn = 0;
 	CellPosition pos(8, 0);
 	pGrid->UpdatePlayerCell(this, pos);
 	SetCell(pGrid->GetCellFromPosition(pos));
