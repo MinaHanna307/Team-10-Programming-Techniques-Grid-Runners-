@@ -176,8 +176,7 @@ void Output::PrintPlayersInfo(int PIndex, int coins, int steps, int turn)
 	string pIndex = to_string(PIndex);
 	string Coins = "P" + pIndex + ":" + to_string(coins) + " Coins";
 	string Steps = "P" + pIndex + ":" + to_string(steps) + " Steps";
-	int current = turn % 4;
-	string Current = "Current Turn: P" + to_string(current);
+	string Current = "Current Turn: P" + to_string(turn);
 	pWind->DrawString(UI.width - 450 + 110 * PIndex, 0, Coins);
 	pWind->DrawString(UI.width - 450 + 110 * PIndex, 18, Steps);
 	pWind->DrawString(UI.width - 450, 36, Current);

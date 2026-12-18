@@ -6,7 +6,7 @@ Player::Player(Cell * pCell, int playerNum) : stepCount(0), wallet(100), playerN
 {
 	this->pCell = pCell;
 	this->turnCount = 0;
-
+	this->justRolledDiceNum = 0;
 	// Make all the needed initialization or validations
 }
 
@@ -124,8 +124,6 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	//    Using the appropriate function of CellPosition class to update "pos"
 		CellPosition pos = GetCell()->GetCellPosition();
 		pos.AddCellNum(diceNumber);
-		SetCell(pGrid->GetCellFromPosition(pos)); // Update the player's cell pointer to the new cell
-
 	// 5- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed position, "pos" (the updated one)
 	//    the importance of this function is that it Updates the pCell pointer of the player and Draws it in the new position
 		pGrid->UpdatePlayerCell(this, pos);

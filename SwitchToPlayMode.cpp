@@ -8,7 +8,7 @@ SwitchToPlayModeAction::SwitchToPlayModeAction(ApplicationManager* pApp) :Action
 void SwitchToPlayModeAction::Execute() 
 {
 	Grid* pGrid = pManager->GetGrid();
-	
+	pGrid->SetEndGame(false);
 	for (int i = 0; i < MaxPlayerCount; i++) {
 	
 		Player* temp = pGrid->GetCurrentPlayer();

@@ -22,7 +22,6 @@ Grid::Grid(Input * pIn, Output * pOut) : pIn(pIn), pOut(pOut), currPlayerNumber(
     for (int i = 0; i < MaxPlayerCount; i++)
     {
         PlayerList[i] = new Player(CellList[NumVerticalCells - 1][0], i);
-        PlayerList[i]->Draw(pOut);
     }
 }
 
@@ -172,22 +171,20 @@ void Grid::UpdateInterface() const
                 CellList[i][j]->DrawElevator(pOut);
             }
         }
-
-        for (int i = 0; i < MaxPlayerCount; i++)
-        {
-            PlayerList[i]->Draw(pOut);
-        }
     }
     else
     {
-        string playersInfo = "";
+        /*string playersInfo = "";
         for (int i = 0; i < MaxPlayerCount; i++)
         {
             PlayerList[i]->AppendPlayerInfo(playersInfo);
             if (i < MaxPlayerCount - 1) playersInfo += ", ";
         }
         playersInfo += " | Turn = P" + to_string(currPlayerNumber);
-       // pOut->PrintPlayersInfo(playersInfo);
+       pOut->PrintPlayersInfo(playersInfo);*/
+        for (int i = 0; i < MaxPlayerCount; i++) {
+			pOut->PrintPlayersInfo(i, PlayerList[i]->GetWallet(), PlayerList[i]->GetStepCount(), GetCurrentPlayernum());
+        }
     }
 }
 void Grid::ClearGrid()
