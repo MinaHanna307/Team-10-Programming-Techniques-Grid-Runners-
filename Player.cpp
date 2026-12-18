@@ -110,7 +110,7 @@ void Player::Move(Grid * pGrid, int diceNumber)
 
 	// 2- Check the turnCount to know if the wallet recharge turn comes (recharge wallet instead of move)
 	//    If yes, recharge wallet and reset the turnCount and return from the function (do NOT move)
-	if (GetTurnCount() == 3)
+	if (GetTurnCount() == 4)
 	{
 		SetWallet(GetWallet() + 10*diceNumber); // Recharge wallet
 		SetTurnCount(0); // Reset turn count
