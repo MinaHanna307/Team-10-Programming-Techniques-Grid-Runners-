@@ -140,9 +140,12 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		}
 		else {
 			previousskipturn = 0; 
-			this->SetStepCount(this->GetStepCount() + diceNumber);
 			CellPosition pos = GetCell()->GetCellPosition();
 			pos.AddCellNum(diceNumber);
+			if (pos.GetCellNum() != GetCell()->GetCellPosition().GetCellNum())
+			{
+				this->SetStepCount(this->GetStepCount() + diceNumber);
+			}
 			// 5- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed position, "pos" (the updated one)
 			//    the importance of this function is that it Updates the pCell pointer of the player and Draws it in the new position
 			pGrid->UpdatePlayerCell(this, pos);
@@ -156,8 +159,14 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		}
 
 	// 7- Check if the player reached the end cell of the whole game, and if yes, Set end game with true: pGrid->SetEndGame(true)
-		if (GetCell()->GetCellPosition().GetCellNum() == NumVerticalCells * NumHorizontalCells - 1)
+		if (GetCell()->GetCellPosition().GetCellNum() == NumVerticalCells * NumHorizontalCells )
 		{
+			pGrid->SetreachedGoal(true);
+			int p0 = pGrid->GetPlayerByIndex(0)->GetTurnCount();
+			int p1 = pGrid->GetPlayerByIndex(1)->GetTurnCount();
+			int p2 = pGrid->GetPlayerByIndex(2)->GetTurnCount();
+			int p3 = pGrid->GetPlayerByIndex(3)->GetTurnCount();
+			if (p0 == p1 && p1 == p2 && p2 == p3 && pGrid->GetreachedGoal())
 			pGrid->SetEndGame(true);
 		}
 
@@ -177,6 +186,7 @@ void Player::ResetPlayer(Grid* pGrid)
 	turnCount = 0;
 	previousskipturn = 0;  	
 	skipturn = 0;
+	pGrid->SetreachedGoal(false);
 	CellPosition pos(8, 0);
 	pGrid->UpdatePlayerCell(this, pos);
 	SetCell(pGrid->GetCellFromPosition(pos));

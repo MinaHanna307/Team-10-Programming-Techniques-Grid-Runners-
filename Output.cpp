@@ -176,7 +176,14 @@ void Output::PrintPlayersInfo(int PIndex, int coins, int steps, int turn)
 		pWind->SetPen(BLACK);
 		pWind->DrawRectangle(UI.width - 500, 0, UI.width, 52);
 	}
-	pWind->SetPen(UI.PlayerInfoColor);
+	if (PIndex == turn)
+	{
+		pWind->SetPen(UI.PlayerColors[turn]);
+	}
+	else
+	{
+		pWind->SetPen(UI.PlayerInfoColor);
+	}
 	pWind->SetFont(16, BOLD, BY_NAME, "Consolas");
 	string pIndex = to_string(PIndex);
 	string Coins = "P" + pIndex + ":" + to_string(coins) + " Coins";

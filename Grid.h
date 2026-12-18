@@ -32,6 +32,7 @@ class Grid
 
     Card* Clipboard;
     bool endGame;
+    bool reachedGoal;
 
 public:
     Grid(Input * pIn, Output * pOut);
@@ -51,6 +52,9 @@ public:
     void SetEndGame(bool endGame);
     bool GetEndGame() const;
 
+    void SetreachedGoal(bool reachedgoal);
+    bool GetreachedGoal();
+
     ///TODO: add any needed setter/getter "EXCEPT" ANY setters or getters of "CellList" or "PlayerList" (Forbidden for class Responsibilities)
 
     void AdvanceCurrentPlayer();
@@ -60,6 +64,8 @@ public:
     void SetCurrentPlayernum(int );
 
 	Cell* GetCellFromPosition(CellPosition position) const; // Gets a Pointer to the Cell in the passed "position"
+
+    Player* GetPlayerByIndex(int p);
 
     
     // Search Operations

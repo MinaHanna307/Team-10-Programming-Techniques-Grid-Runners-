@@ -9,7 +9,7 @@
 #include "CardSix.h"
 #include "Player.h"
 
-Grid::Grid(Input * pIn, Output * pOut) : pIn(pIn), pOut(pOut), currPlayerNumber(0), Clipboard(NULL), endGame(false)
+Grid::Grid(Input * pIn, Output * pOut) : pIn(pIn), pOut(pOut), currPlayerNumber(0), Clipboard(NULL), endGame(false), reachedGoal(false)
 {
     for (int i = NumVerticalCells - 1; i >= 0; i--)
     {
@@ -78,6 +78,16 @@ Card* Grid::GetClipboard() const { return Clipboard; }
 void Grid::SetEndGame(bool endGame) { this->endGame = endGame; }
 bool Grid::GetEndGame() const { return endGame; }
 
+void Grid::SetreachedGoal(bool reachedgoal)
+{
+    reachedGoal = reachedgoal;
+}
+
+bool Grid::GetreachedGoal()
+{
+    return reachedGoal;
+}
+
 void Grid::AdvanceCurrentPlayer()
 {
     currPlayerNumber = (currPlayerNumber + 1) % MaxPlayerCount;
@@ -103,6 +113,14 @@ Cell* Grid::GetCellFromPosition(CellPosition position) const
         return CellList[position.VCell()][position.HCell()];
     }
     return nullptr;
+}
+
+Player* Grid::GetPlayerByIndex(int p)
+{
+    if (p > -1 && p < 4)
+    {
+        return PlayerList[p];
+    }
 }
 
 void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
