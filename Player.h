@@ -16,7 +16,8 @@ class Player
 	int turnCount;         // a counter that starts with 0, is incremented with each dice roll
 	                       // and reset again when reached 3
 	                       // it is used to indicate when to move and when to add to your wallet
-	
+	int previousskipturn;//	
+	int skipturn;		   //It is used when card thee is called to skip its turn	
 public:
 
 	Player(Cell * pCell, int playerNum); // Constructor making any needed initializations
@@ -39,7 +40,10 @@ public:
 	int GetCoins() const;
 	void SetCoins(int coins); 
 	void IncTurnCount(); // Increases the turnCount on each dice roll by the passed turnCount
-	
+	void Setskipturn(int skip);		// A setter for the skipturn
+	int Getskipturn() const;			// a getter for the skipturn
+	int Getpreiousskipturn() const;			// a getter for the previous skipturn
+
 	// ====== Drawing Functions ======
 
 	void Draw(Output* pOut) const;			// Draws the Player's Circle on its current cell

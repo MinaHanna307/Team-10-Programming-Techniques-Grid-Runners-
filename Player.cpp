@@ -72,6 +72,9 @@ void Player::IncStepCount(int stepCount)
 {
 	Player::stepCount += stepCount;
 }
+int Player::Getpreiousskipturn() const { return previousskipturn; }
+int Player::Getskipturn() const { return skipturn; }
+void Player::Setskipturn(int skip) { skipturn = skip; }
 
 // ====== Drawing Functions ======
 
@@ -119,16 +122,24 @@ void Player::Move(Grid * pGrid, int diceNumber)
 
 	// 3- Set the justRolledDiceNum with the passed diceNumber
 		justRolledDiceNum = diceNumber;
-
+		
 	// 4- Get the player current cell position, say "pos", and add to it the diceNumber (update the position)
 	//    Using the appropriate function of CellPosition class to update "pos"
-		this->SetStepCount(this->GetStepCount() + 1);
-		CellPosition pos = GetCell()->GetCellPosition();
-		pos.AddCellNum(diceNumber);
-	// 5- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed position, "pos" (the updated one)
-	//    the importance of this function is that it Updates the pCell pointer of the player and Draws it in the new position
-		pGrid->UpdatePlayerCell(this, pos);
-
+	//	  Checking if the turn shoyld be skipped
+		
+		if (skipturn > 0) {
+			previousskipturn = skipturn;
+			skipturn -= 1;
+		}
+		else {
+			previousskipturn = 0;
+			this->SetStepCount(this->GetStepCount() + 1);
+			CellPosition pos = GetCell()->GetCellPosition();
+			pos.AddCellNum(diceNumber);
+			// 5- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed position, "pos" (the updated one)
+			//    the importance of this function is that it Updates the pCell pointer of the player and Draws it in the new position
+			pGrid->UpdatePlayerCell(this, pos);
+		}
 	// 6- Apply() the game object of the reached cell (if any)
 		GameObject* pObj = GetCell()->GetGameObject();
 		if (pObj)
