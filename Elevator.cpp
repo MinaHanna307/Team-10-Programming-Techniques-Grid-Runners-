@@ -65,7 +65,8 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
     //  --> Apply the actual Mmvement to the chosen exit elevator cell grid.
     //
     // Review the "pGrid" functions and decide which function can be used for that
-	int randomIndex = rand() % actualNumofConnectedElevators;
+    srand((int)time(NULL)); // time is for different seed each run
+    int randomIndex = 1 + rand() % actualNumofConnectedElevators; // from 1 to 6 --> should change seed	
     if (targetElevatorsCells[randomIndex]->GetCellPosition().GetCellNum() < gameObjectCell->GetCellPosition().GetCellNum()) {
 		pGrid->PrintErrorMessage("You are moving downwards. You can pay 20 coins to bypass the fee. Click CANCEL to dismiss the offer or Click to continue ...");
 		ActionType actType = pGrid->GetInput()->GetUserAction();
