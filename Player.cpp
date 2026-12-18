@@ -144,12 +144,12 @@ void Player::Move(Grid * pGrid, int diceNumber)
 
 }
 
-void Player::AppendPlayerInfo(string & playersInfo) const
-{
-	playersInfo += "P" + to_string(playerNum) + "(" ;
-	playersInfo += to_string(wallet) + ", ";
-	playersInfo += to_string(turnCount) + ")";
-}
+//void Player::AppendPlayerInfo(string & playersInfo) const
+//{
+//	playersInfo += "P" + to_string(playerNum) + "(" ;
+//	playersInfo += to_string(wallet) + ", ";
+//	playersInfo += to_string(turnCount) + ")";
+//}
 
 void Player::ResetPlayer(Grid* pGrid)
 {
