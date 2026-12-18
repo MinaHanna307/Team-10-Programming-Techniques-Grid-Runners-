@@ -157,6 +157,6 @@ void Player::ResetPlayer(Grid* pGrid)
 	wallet = 100;
 	turnCount = 0;
 	CellPosition pos(8, 0);
-	SetCell(pGrid->GetCellFromPosition(pos));
 	pGrid->UpdatePlayerCell(this, pos);
+	SetCell(pGrid->GetCellFromPosition(pos));
 }
