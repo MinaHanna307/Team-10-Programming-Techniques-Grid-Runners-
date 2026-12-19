@@ -64,9 +64,19 @@ void Grid::RemoveObjectFromCell(const CellPosition & pos)
 void Grid::UpdatePlayerCell(Player * player, const CellPosition & newPosition)
 {
     player->ClearDrawing(pOut);
+    GameObject* pObjOld = player->GetCell()->GetGameObject();
     Cell* newCell = CellList[newPosition.VCell()][newPosition.HCell()];
     player->SetCell(newCell);
     player->Draw(pOut);
+    GameObject* pObjNew = player->GetCell()->GetGameObject();
+    if (pObjNew)
+    {
+        if (dynamic_cast<Elevator*>(pObjNew) && dynamic_cast<Elevator*>(pObjOld))
+        {
+            return;
+        }
+        pObjNew->Apply(this, player);
+    }
 }
 
 Input* Grid::GetInput() const { return pIn; }
@@ -80,7 +90,7 @@ bool Grid::GetEndGame() const { return endGame; }
 
 void Grid::SetreachedGoal(bool reachedgoal)
 {
-    reachedGoal = reachedgoal;
+	reachedGoal = reachedgoal;
 }
 
 bool Grid::GetreachedGoal()
@@ -113,14 +123,6 @@ Cell* Grid::GetCellFromPosition(CellPosition position) const
         return CellList[position.VCell()][position.HCell()];
     }
     return nullptr;
-}
-
-Player* Grid::GetPlayerByIndex(int p)
-{
-    if (p > -1 && p < 4)
-    {
-        return PlayerList[p];
-    }
 }
 
 void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)

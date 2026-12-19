@@ -95,8 +95,7 @@ void Player::ClearDrawing(Output* pOut) const
 	
 	
 	///TODO: use the appropriate output function to draw the player with "cellColor" (to clear it)
-	pOut->DrawPlayer(pCell->GetCellPosition(), playerNum, cellColor);
-
+		pOut->DrawPlayer(pCell->GetCellPosition(), playerNum, cellColor);
 }
 
 // ====== Game Functions ======
@@ -152,24 +151,15 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		//
 		}
 	// 6- Apply() the game object of the reached cell (if any)
-		GameObject* pObj = GetCell()->GetGameObject();
-		if (pObj)
-		{
-			pObj->Apply(pGrid, this);
-		}
+		//is done inside the UpdatePlayerCell function after updating the player cell
 
 	// 7- Check if the player reached the end cell of the whole game, and if yes, Set end game with true: pGrid->SetEndGame(true)
 		if (GetCell()->GetCellPosition().GetCellNum() == NumVerticalCells * NumHorizontalCells )
 		{
 			pGrid->SetreachedGoal(true);
-			int p0 = pGrid->GetPlayerByIndex(0)->GetTurnCount();
-			int p1 = pGrid->GetPlayerByIndex(1)->GetTurnCount();
-			int p2 = pGrid->GetPlayerByIndex(2)->GetTurnCount();
-			int p3 = pGrid->GetPlayerByIndex(3)->GetTurnCount();
-			if (p0 == p1 && p1 == p2 && p2 == p3 && pGrid->GetreachedGoal())
-			pGrid->SetEndGame(true);
 		}
-
+		if (playerNum == 3 && pGrid->GetreachedGoal())
+			pGrid->SetEndGame(true);
 }
 
 //void Player::AppendPlayerInfo(string & playersInfo) const
@@ -186,7 +176,6 @@ void Player::ResetPlayer(Grid* pGrid)
 	turnCount = 0;
 	previousskipturn = 0;  	
 	skipturn = 0;
-	pGrid->SetreachedGoal(false);
 	CellPosition pos(8, 0);
 	pGrid->UpdatePlayerCell(this, pos);
 	SetCell(pGrid->GetCellFromPosition(pos));

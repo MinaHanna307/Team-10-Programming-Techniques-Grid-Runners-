@@ -65,8 +65,6 @@ public:
 
 	Cell* GetCellFromPosition(CellPosition position) const; // Gets a Pointer to the Cell in the passed "position"
 
-    Player* GetPlayerByIndex(int p);
-
     
     // Search Operations
     Elevator* HasElevator(const CellPosition& pos) const;	// Checks if CellPosition has an Elevator. Returns pointer if Elevator, or NULL if not
