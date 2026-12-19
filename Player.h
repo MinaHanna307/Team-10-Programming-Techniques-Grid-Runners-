@@ -43,7 +43,7 @@ public:
 	void Setskipturn(int skip);		// A setter for the skipturn
 	int Getskipturn() const;			// a getter for the skipturn
 	int Getpreiousskipturn() const;			// a getter for the previous skipturn
-
+	int GetPlayerNum();
 	// ====== Drawing Functions ======
 
 	void Draw(Output* pOut) const;			// Draws the Player's Circle on its current cell

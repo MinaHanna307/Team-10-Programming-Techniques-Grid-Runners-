@@ -75,6 +75,10 @@ void Player::IncStepCount(int stepCount)
 	Player::stepCount += stepCount;
 }
 int Player::Getpreiousskipturn() const { return previousskipturn; }
+int Player::GetPlayerNum()
+{
+	return playerNum;
+}
 int Player::Getskipturn() const { return skipturn; }
 void Player::Setskipturn(int skip) { skipturn = skip; }
 
@@ -162,6 +166,7 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		if (GetCell()->GetCellPosition().GetCellNum() == NumVerticalCells * NumHorizontalCells )
 		{
 			pGrid->SetreachedGoal(true);
+			pGrid->AddWinner(this);
 		}
 		if (playerNum == 3 && pGrid->GetreachedGoal())
 			pGrid->SetEndGame(true);

@@ -33,7 +33,11 @@ class Grid
     Card* Clipboard;
     bool endGame;
     bool reachedGoal;
-
+    int winnerCoins;
+	int winnerSteps;
+	int winnerPlayerNum;
+    int NumOfWinners;
+	Player* Winners[MaxPlayerCount];
 public:
     Grid(Input * pIn, Output * pOut);
 
@@ -62,7 +66,8 @@ public:
    
     int GetCurrentPlayernum()const;
     void SetCurrentPlayernum(int );
-
+    void AddWinner(Player* pPlayer);
+    void displayWinner();
 	Cell* GetCellFromPosition(CellPosition position) const; // Gets a Pointer to the Cell in the passed "position"
 
     

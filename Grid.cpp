@@ -18,10 +18,14 @@ Grid::Grid(Input * pIn, Output * pOut) : pIn(pIn), pOut(pOut), currPlayerNumber(
             CellList[i][j] = new Cell(i, j);
         }
     }
-
+    winnerCoins = 0;
+    winnerSteps = 0;
+    winnerPlayerNum = -1;
+    NumOfWinners = 0;
     for (int i = 0; i < MaxPlayerCount; i++)
     {
         PlayerList[i] = new Player(CellList[NumVerticalCells - 1][0], i);
+		Winners[i] = nullptr;
     }
 }
 
@@ -116,6 +120,37 @@ void Grid::SetCurrentPlayernum(int p) {
     currPlayerNumber = p;
 }
 
+void Grid::AddWinner(Player* pPlayer)
+{
+	int Coins = pPlayer->GetCoins();
+	int Steps = pPlayer->GetStepCount();
+    if (pPlayer == nullptr) {
+        return;
+	}
+    if (NumOfWinners < MaxPlayerCount)
+    {
+        if (NumOfWinners == 0 || Coins > winnerCoins || (Coins == winnerCoins && Steps < winnerSteps))
+        {
+            winnerCoins = Coins;
+            winnerSteps = Steps;
+            winnerPlayerNum = pPlayer->GetPlayerNum();
+		}
+        Winners[NumOfWinners] = pPlayer;
+        NumOfWinners++;
+	}
+}
+
+void Grid::displayWinner()
+{
+	Output* pOut = GetOutput();
+    if (endGame) {
+        if (NumOfWinners > 0)
+        {
+            pOut->printWinner(winnerPlayerNum);
+        }
+    }
+}
+
 Cell* Grid::GetCellFromPosition(CellPosition position) const
 {
     if (position.IsValidCell())
@@ -202,9 +237,14 @@ void Grid::UpdateInterface() const
         }
         playersInfo += " | Turn = P" + to_string(currPlayerNumber);
        pOut->PrintPlayersInfo(playersInfo);*/
-        for (int i = 0; i < MaxPlayerCount; i++) {
-			pOut->PrintPlayersInfo(i, PlayerList[i]->GetWallet(), PlayerList[i]->GetStepCount(), GetCurrentPlayernum());
+        if (endGame) {
+            pOut->printWinner(winnerPlayerNum);
         }
+        else {
+            for (int i = 0; i < MaxPlayerCount; i++) {
+                pOut->PrintPlayersInfo(i, PlayerList[i]->GetWallet(), PlayerList[i]->GetStepCount(), GetCurrentPlayernum());
+            }
+		}
     }
 }
 void Grid::ClearGrid()

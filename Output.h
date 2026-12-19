@@ -33,7 +33,7 @@ public:
 	
 	void PrintMessage(string msg) const;
 	void PrintPlayersInfo(int PIndex, int coins, int steps, int turn);
-
+	void printWinner(int PIndex);
 	void DrawCell(const CellPosition & cellpos, int cardNum=-1) const;	
 	void DrawPlayer(const CellPosition & cellpos, int playerNum, color playerColor) const;  
 	void DrawElevator(const CellPosition & elevCell) const;

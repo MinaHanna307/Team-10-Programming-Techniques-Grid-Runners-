@@ -195,6 +195,18 @@ void Output::PrintPlayersInfo(int PIndex, int coins, int steps, int turn)
 	pWind->DrawString(UI.width - 450, 36, Current);
 }
 
+void Output::printWinner(int PIndex)
+{
+	pWind->SetBrush(BLACK);
+	pWind->SetPen(BLACK);
+	pWind->DrawRectangle(UI.width - 500, 0, UI.width, 52);
+	pWind->SetPen(UI.PlayerColors[PIndex]);
+	pWind->SetFont(32, BOLD, BY_NAME, "Consolas");
+	string pIndex = to_string(PIndex);
+	string Winner = "P" + pIndex + " is the Winner!";
+	pWind->DrawString(UI.width - 300, 10, Winner);
+}
+
 void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
 {
 	int cellNum = cellPos.GetCellNum();
