@@ -54,6 +54,9 @@ void Elevator::formElevatorsGroup()
 
 void Elevator::Apply(Grid* pGrid, Player* pPlayer)
 {
+    Input* pIn = pGrid->GetInput();
+    Output* pOut = pGrid->GetOutput();
+
     ///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
     // Check Elevator Rules in phase 1 Document 
     // 
@@ -73,21 +76,35 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
     // Review the "pGrid" functions and decide which function can be used for that
     srand((int)time(NULL)); // time is for different seed each run
     int randomIndex = rand() % actualNumofConnectedElevators; // from 1 to 6 --> should change seed	
+    
     if (targetElevatorsCells[randomIndex]->GetCellPosition().GetCellNum() < gameObjectCell->GetCellPosition().GetCellNum()) {
-		pGrid->PrintErrorMessage("You are moving downwards. You can pay 20 coins to bypass the fee. Click to continue ...");
-        if (pPlayer->GetWallet() >= 20) {
-            pPlayer->SetWallet(pPlayer->GetWallet() - 20);
-			pGrid->PrintErrorMessage("You have paid 20 coins to bypass the fee. Click to continue ...");
-            return;
+
+        while (true) {
+            pOut->PrintMessage("You are moving downwards. You can pay 20 coins to bypass the fee. enter y/n... ");
+            string ans = pIn->GetSrting(pOut);
+            if (pPlayer->GetWallet() >= 20 && ans == "y") {
+                pPlayer->SetWallet(pPlayer->GetWallet() - 20);
+                pGrid->PrintErrorMessage("You have paid 20 coins to bypass the fee. Click to continue ...");
+                return;
+            }
+            else if (pPlayer->GetWallet() < 20) {
+                pGrid->PrintErrorMessage("Not enough money! Moving downwards.Click to continue...");
+                break;
+            }
+            else if (ans == "n") {
+                pGrid->PrintErrorMessage("Moving downwards.Click to continue...");
+
+                break;
+            }
+
+            else {
+                pGrid->PrintErrorMessage("Enter valid value y/n...");
+            }
         }
-        else {
-            pGrid->PrintErrorMessage("Not enough coins! Moving downwards. Click to continue...");
-        }
-	}
+    }
 	pGrid->UpdatePlayerCell(pPlayer, targetElevatorsCells[randomIndex]->GetCellPosition()); 
     
     // Draw the elevator again after player move  
-    Output* pOut = pGrid->GetOutput();
     pOut->DrawElevator(previouspos);
     return;
 
