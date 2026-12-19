@@ -13,7 +13,7 @@ class Player;
 
 class Cell
 {
-	const CellPosition position;	// the cell position (vCell and hCell) --> will not change after the Cell is constructed
+	CellPosition position;	// the cell position (vCell and hCell) --> will not change after the Cell is constructed
 
 	GameObject * pGameObject;       // a pointer to the GameObject existing in the Cell (if any)
 	                                // if no GameObject in this Cell, pGameObject should be NULL

@@ -7,6 +7,7 @@ int Elevator::GroupCount = 0; // Initialize the static counter for elevator grou
 Elevator::Elevator(const CellPosition& elevatorPos)
     : GameObject(elevatorPos)
 {
+	groupNo = 0; // Initialize group number to 0 (no group assigned yet)
     targetElevatorsCells = new Cell* [4];
     actualNumofConnectedElevators = 0;
     gameObjectCell = NULL;
@@ -15,6 +16,11 @@ Elevator::Elevator(const CellPosition& elevatorPos)
 
 Elevator::~Elevator()
 {
+    for (int i = 0; i < actualNumofConnectedElevators; i++)
+    {
+        delete targetElevatorsCells[i];
+        targetElevatorsCells[i] = nullptr;
+	}
 	delete[] targetElevatorsCells;
 	ElevatorCount--;
 }
@@ -68,12 +74,7 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
     srand((int)time(NULL)); // time is for different seed each run
     int randomIndex = 1 + rand() % actualNumofConnectedElevators; // from 1 to 6 --> should change seed	
     if (targetElevatorsCells[randomIndex]->GetCellPosition().GetCellNum() < gameObjectCell->GetCellPosition().GetCellNum()) {
-		pGrid->PrintErrorMessage("You are moving downwards. You can pay 20 coins to bypass the fee. Click CANCEL to dismiss the offer or Click to continue ...");
-		ActionType actType = pGrid->GetInput()->GetUserAction();
-        if(actType == CANCEL) {
-            pPlayer->SetCell(targetElevatorsCells[randomIndex]);
-            return;
-		}
+		pGrid->PrintErrorMessage("You are moving downwards. You can pay 20 coins to bypass the fee. Click to continue ...");
         if (pPlayer->GetWallet() >= 20) {
             pPlayer->SetWallet(pPlayer->GetWallet() - 20);
 			pGrid->PrintErrorMessage("You have paid 20 coins to bypass the fee. Click to continue ...");
@@ -83,7 +84,7 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
             pGrid->PrintErrorMessage("Not enough coins! Moving downwards. Click to continue...");
         }
 	}
-	pPlayer->SetCell(targetElevatorsCells[randomIndex]);
+	pGrid->UpdatePlayerCell(pPlayer, targetElevatorsCells[randomIndex]->GetCellPosition()); 
     return;
 }
 void Elevator::Save(ofstream& OutFile)
@@ -97,7 +98,6 @@ void Elevator::Save(ofstream& OutFile)
 }
 void Elevator::Load(ifstream& InFile)
 {
-    int actualNumofConnectedElevators = 0;
 
     if (InFile >> actualNumofConnectedElevators) {
 
@@ -111,7 +111,8 @@ void Elevator::Load(ifstream& InFile)
             for (int i = 0; i < actualNumofConnectedElevators; i++) {
                 int targetCellNum = 0;
                 if (InFile >> targetCellNum) {
-                    targetElevatorsCells[i]->SetCellPositionFromNum(targetCellNum);
+					CellPosition targetPos = CellPosition::GetCellPositionFromNum(targetCellNum);
+					targetElevatorsCells[i] = new Cell(targetPos);
                 }
                 else {
                     // Handle unexpected/corrupt file data early

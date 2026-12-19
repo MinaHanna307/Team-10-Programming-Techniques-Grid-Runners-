@@ -54,17 +54,11 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
         }
         // Validate Row Restriction Rule: Source Cell cannot be on Row 1 (Cells 1-11) or Row 9 (Cells 89-99)
         // Vertical cell index vCell is 0-indexed (Row 0 is top / Row 8 is bottom)
-        if (!isTargetCellElevator && (pos.VCell() == 0 || pos.VCell() == 8))
+        if ((pos.VCell() == 0 || pos.VCell() == 8))
         {
-            pGrid->PrintErrorMessage("Error: Source Elevator cannot be placed on Row 1 or Row 9! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+            pGrid->PrintErrorMessage("Error: Elevator cannot be placed on Row 1 or Row 9! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
             continue;
 		}
-        // Validate Cell Restriction Rule: : Cell cannot be Start Cell (1) or End Cell (99)
-        if (isTargetCellElevator && (pos.GetCellNum() == 1 || pos.GetCellNum() == 99))
-        {
-            pGrid->PrintErrorMessage("Error: Target Elevator cannot be placed on Cell 1 or Cell 99! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
-            continue;
-        }
         //Check if it contains another GameObject
         if (pGrid -> HasElevator(pos) || pGrid->HasCard(pos))
         {

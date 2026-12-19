@@ -88,12 +88,15 @@ int CellPosition::GetCellNumFromPosition(const CellPosition & cellPosition)
 CellPosition CellPosition::GetCellPositionFromNum(int cellNum)
 {
 	if (IsValidCellNum(cellNum)) {
-		CellPosition cellPos(0, 0);
+	CellPosition cellPos(0, 0);
 	int h = (cellNum-1) % 11 ; //Calculate the column 
 	int v = 8 - ((cellNum - 1) / 11); //Calculate the row
 	cellPos.SetHCell(h);
 	cellPos.SetVCell(v);
 	return cellPos;
+	}
+	else {
+		return CellPosition(-1, -1); // Return an invalid position if the cell number is not valid
 	}
 }
 
