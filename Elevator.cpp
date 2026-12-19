@@ -18,10 +18,9 @@ Elevator::~Elevator()
 {
     for (int i = 0; i < actualNumofConnectedElevators; i++)
     {
-        delete targetElevatorsCells[i];
         targetElevatorsCells[i] = nullptr;
 	}
-	delete[] targetElevatorsCells;
+    delete [] targetElevatorsCells;
 	ElevatorCount--;
 }
 
