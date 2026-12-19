@@ -67,34 +67,33 @@ void DeleteGameObjectAction::Execute()
 		Elevator* elevatorCheck = pGrid->HasElevator(pos);
 		
 		if (elevatorCheck) {
-			Cell** MTE=elevatorCheck->getTargetElevatorsCells(); //MTE --> Main Target Elevator cells
+			Cell** MTE = elevatorCheck->getTargetElevatorsCells(); //MTE --> Main Target Elevator cells
 			int main_elev_num = elevatorCheck->getActualNumofConnectedElevators();
-			for (int i = 0; i < main_elev_num; i++) 
+			for (int i = 0; i < main_elev_num; i++)
 			{
 				Elevator* conn_elev = MTE[i]->HasElevator();
-				if (conn_elev) 
+				if (conn_elev)
 				{
 					int conn_elev_num = conn_elev->getActualNumofConnectedElevators();
 					Cell** CTE = conn_elev->getTargetElevatorsCells(); //CTE --> Connected Target Elevator cells
-					for (int j = 0; j < conn_elev_num; j++) 
+					for (int j = 0; j < conn_elev_num; j++)
 					{
-						if (elevatorCheck == CTE[j]->HasElevator()) 
+						if (elevatorCheck == CTE[j]->HasElevator())
 						{
-							CTE[j] = nullptr;
-							Cell* temp = CTE[j];
-							CTE[j] = CTE[conn_elev_num-1];
-							CTE[conn_elev_num-1] = temp;
 
+							CTE[j] = CTE[conn_elev_num - 1];
+							CTE[conn_elev_num - 1] = nullptr;
+							conn_elev->setActualNumofConnectedElevators(conn_elev_num - 1);
+							break;
 						}
 
 					}
-					conn_elev->setActualNumofConnectedElevators(conn_elev_num - 1);
 				}
 
 			}
-			
+
 			elevatorCheck->setActualNumofConnectedElevators(main_elev_num - 1);
-			if (elevatorCheck->getActualNumofConnectedElevators() == 0) 
+			if (elevatorCheck->getActualNumofConnectedElevators() == 0)
 			{
 				Cell** MTE = elevatorCheck->getTargetElevatorsCells();
 				Elevator* conn_elev = MTE[0]->HasElevator();
@@ -105,9 +104,9 @@ void DeleteGameObjectAction::Execute()
 				}
 			}
 		}
+			pGrid->RemoveObjectFromCell(pos);//Removing the object
+			pOut->PrintMessage("Object Deleted");
 
-		pGrid->RemoveObjectFromCell(pos);//Removing the object
-		
 	}
 }
  void DeleteGameObjectAction::ReadActionParameters() 
