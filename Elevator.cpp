@@ -132,6 +132,9 @@ int Elevator::getActualNumofConnectedElevators() const
 {
     return actualNumofConnectedElevators;
 }
+void Elevator::setActualNumofConnectedElevators(int n) {
+    actualNumofConnectedElevators = n;
+}
 
 int Elevator::getElevatorCount()
 {
@@ -146,7 +149,7 @@ void Elevator::AddTargetElevatorCell(Cell* c)
         actualNumofConnectedElevators++;
 	}
 }
-const Cell* const* Elevator::getTargetElevatorsCells() const
+ Cell* * Elevator::getTargetElevatorsCells() const
 {
     return targetElevatorsCells;
 }

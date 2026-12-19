@@ -17,8 +17,9 @@ public:
 
     void AddTargetElevatorCell(Cell* c);
 
-    const Cell* const* getTargetElevatorsCells() const;
+     Cell* * getTargetElevatorsCells() const;
     int getActualNumofConnectedElevators() const;
+    void setActualNumofConnectedElevators(int) ;
     static int getElevatorCount();
 
     virtual void Draw(Output* pOut) const override;
