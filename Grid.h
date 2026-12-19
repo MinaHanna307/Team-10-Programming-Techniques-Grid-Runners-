@@ -87,7 +87,7 @@ public:
                                         // In Play mode, it only draws the player's info on the right side of the toolbar
                                         // Note: UpdatePlayerCell() function --> already update drawing players in Play Mode
                                         //       and the cards/Elevators positions do NOT change already in Play Mode
-
+	void resetInterface() const;        // Clears the status bar, and redraws the grid area
     void PrintErrorMessage(string msg); // Prints an error message on statusbar, Waits for mouse click then clears statusbar
                                         // We added this function once here because it is used many times by other classes
     ~Grid(); // A destructor for any needed deallcations

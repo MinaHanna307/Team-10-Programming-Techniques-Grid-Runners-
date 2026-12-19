@@ -9,6 +9,7 @@ void SwitchToPlayModeAction::Execute()
 {
 	Grid* pGrid = pManager->GetGrid();
 	pGrid->SetEndGame(false);
+	pGrid->SetreachedGoal(false);
 	for (int i = 0; i < MaxPlayerCount; i++) {
 	
 		Player* temp = pGrid->GetCurrentPlayer();
@@ -17,6 +18,7 @@ void SwitchToPlayModeAction::Execute()
 		pGrid->AdvanceCurrentPlayer();
 	}
 	pGrid->SetCurrentPlayernum(0);
+	pGrid->PrintErrorMessage("Switched to Play Mode...");
 }// Switches To Play Mode
 SwitchToPlayModeAction:: ~SwitchToPlayModeAction() 
 {

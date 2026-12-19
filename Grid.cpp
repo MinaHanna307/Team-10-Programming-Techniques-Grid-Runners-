@@ -211,21 +211,7 @@ void Grid::UpdateInterface() const
 {
     if (UI.InterfaceMode == MODE_DESIGN)
     {
-        for (int i = NumVerticalCells - 1; i >= 0; i--)
-        {
-            for (int j = 0; j < NumHorizontalCells; j++)
-            {
-                CellList[i][j]->DrawCellOrCard(pOut);
-            }
-        }
-
-        for (int i = NumVerticalCells - 1; i >= 0; i--)
-        {
-            for (int j = 0; j < NumHorizontalCells; j++)
-            {
-                CellList[i][j]->DrawElevator(pOut);
-            }
-        }
+        resetInterface();
     }
     else
     {
@@ -253,6 +239,24 @@ void Grid::ClearGrid()
         for (int j = 0; j < NumHorizontalCells; j++) {
             CellPosition pos(i, j);
             RemoveObjectFromCell(pos);
+        }
+    }
+}
+void Grid::resetInterface() const
+{
+    for (int i = NumVerticalCells - 1; i >= 0; i--)
+    {
+        for (int j = 0; j < NumHorizontalCells; j++)
+        {
+            CellList[i][j]->DrawCellOrCard(pOut);
+        }
+    }
+
+    for (int i = NumVerticalCells - 1; i >= 0; i--)
+    {
+        for (int j = 0; j < NumHorizontalCells; j++)
+        {
+            CellList[i][j]->DrawElevator(pOut);
         }
     }
 }

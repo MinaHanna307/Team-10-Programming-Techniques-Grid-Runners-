@@ -10,21 +10,18 @@ void SwitchToDesignModeAction::Execute()
 	Grid* pGrid = pManager->GetGrid();
 
 	pGrid->SetEndGame(true);
-
+	pGrid->resetInterface();
+	pGrid->PrintErrorMessage("Switched to Design Mode...");
 	for (int i = 0; i < MaxPlayerCount; i++) {
 
 		Player* temp = pGrid->GetCurrentPlayer();
-		pGrid->UpdatePlayerCell(temp, 1);
-		temp->SetWallet(100);
-		temp->SetTurnCount(0);
-		temp->SetStepCount(0);
+		temp->ResetPlayer(pGrid);
 
 		pGrid->AdvanceCurrentPlayer();
 
 	}
 
-
-}// Switches To Play Mode
+}// Switches To Design Mode
 SwitchToDesignModeAction:: ~SwitchToDesignModeAction()
 {
 }

@@ -201,10 +201,13 @@ void Output::printWinner(int PIndex)
 	pWind->SetPen(BLACK);
 	pWind->DrawRectangle(UI.width - 500, 0, UI.width, 52);
 	pWind->SetPen(UI.PlayerColors[PIndex]);
+	pWind->DrawRectangle((UI.width/2) - 200, (UI.height / 2) - 200, (UI.width / 2) + 200, (UI.height / 2) + 200);
+	pWind->SetBrush(UI.PlayerColors[PIndex]);
+	pWind->DrawCircle((UI.width / 2), (UI.height / 2), 100);
 	pWind->SetFont(32, BOLD, BY_NAME, "Consolas");
 	string pIndex = to_string(PIndex);
 	string Winner = "P" + pIndex + " is the Winner!";
-	pWind->DrawString(UI.width - 300, 10, Winner);
+	pWind->DrawString((UI.width / 2) - 125, (UI.height / 2) + 134, Winner);
 }
 
 void Output::DrawCell(const CellPosition & cellPos, int cardNum) const

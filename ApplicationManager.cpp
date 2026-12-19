@@ -75,6 +75,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         break;
 
 	case NEW_GAME:
+        pOut->CreatePlayModeToolBar();
         pAct = new NewGame(this);	
         break;
 
@@ -106,13 +107,13 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         pAct = new AddCardAction(this);
         break;
      case TO_PLAY_MODE:
-    	 pOut->CreatePlayModeToolBar();
+    	pOut->CreatePlayModeToolBar();
      	pGrid->SetClipboard(NULL);
      	pAct = new SwitchToPlayModeAction(this);
      	break;
 
  	case TO_DESIGN_MODE:
-    	 pOut->CreateDesignModeToolBar();
+    	pOut->CreateDesignModeToolBar();
      	pAct = new SwitchToDesignModeAction(this);
      	break;
 

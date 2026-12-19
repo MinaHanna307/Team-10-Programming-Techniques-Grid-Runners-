@@ -46,7 +46,27 @@ void RollDiceAction::Execute()
 	{
 		srand((int)time(NULL)); // time is for different seed each run
 		int diceNumber = 1 + rand() % 6; // from 1 to 6 --> should change seed
-
+		switch (diceNumber)
+		{
+		case 1:
+			pGrid->PrintErrorMessage("Dice Rolled: 1. Click to continue ...");
+			break;
+		case 2:
+			pGrid->PrintErrorMessage("Dice Rolled: 2. Click to continue ...");
+			break;
+		case 3:
+			pGrid->PrintErrorMessage("Dice Rolled: 3. Click to continue ...");
+			break;
+		case 4:
+			pGrid->PrintErrorMessage("Dice Rolled: 4. Click to continue ...");
+			break;
+		case 5: 
+			pGrid->PrintErrorMessage("Dice Rolled: 5. Click to continue ...");
+			break;
+		case 6:
+			pGrid->PrintErrorMessage("Dice Rolled: 3. Click to continue ...");
+			break;
+		}
 		Player* p = pGrid->GetCurrentPlayer();
 		p->Move(pGrid, diceNumber);
 		pGrid->AdvanceCurrentPlayer();		
