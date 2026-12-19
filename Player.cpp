@@ -140,6 +140,7 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		else {
 			previousskipturn = 0; 
 			CellPosition pos = GetCell()->GetCellPosition();
+			CellPosition previouspos=pos;
 			pos.AddCellNum(diceNumber);
 			if (pos.GetCellNum() != GetCell()->GetCellPosition().GetCellNum())
 			{
@@ -148,7 +149,11 @@ void Player::Move(Grid * pGrid, int diceNumber)
 			// 5- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed position, "pos" (the updated one)
 			//    the importance of this function is that it Updates the pCell pointer of the player and Draws it in the new position
 			pGrid->UpdatePlayerCell(this, pos);
-		//
+			if (pGrid->HasElevator(previouspos)) {
+				Output* pOut = pGrid->GetOutput();
+				pOut->DrawElevator(previouspos);
+
+			}
 		}
 	// 6- Apply() the game object of the reached cell (if any)
 		//is done inside the UpdatePlayerCell function after updating the player cell

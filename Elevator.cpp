@@ -62,6 +62,7 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
     if (this->gameObjectCell != pPlayer->GetCell()) {
         return;
 	}
+    CellPosition previouspos = pPlayer->GetCell()->GetCellPosition();
     // 1- Print a message "You have reached a Elevator. Click to continue ..." and wait mouse click
 	pGrid->PrintErrorMessage("You have reached an Elevator. Click to continue ...");
     // 2- Apply the Elevator's effect by moving the player to the exit elevator Cell Position
@@ -85,7 +86,12 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
         }
 	}
 	pGrid->UpdatePlayerCell(pPlayer, targetElevatorsCells[randomIndex]->GetCellPosition()); 
+    
+    // Draw the elevator again after player move  
+    Output* pOut = pGrid->GetOutput();
+    pOut->DrawElevator(previouspos);
     return;
+
 }
 void Elevator::Save(ofstream& OutFile)
 {
