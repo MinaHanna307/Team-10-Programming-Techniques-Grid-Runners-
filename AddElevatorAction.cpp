@@ -31,6 +31,8 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
         if (actType == CANCEL)
         {
             CancelAction();
+            pGrid->PrintErrorMessage(" Add Elevator is canceled ");
+
             return;
         }
         pos = pIn->GetCellClicked();
@@ -96,6 +98,8 @@ void AddElevatorAction::ReadActionParameters()
         if (actType == CANCEL)
         {
             CancelAction();
+            pGrid->PrintErrorMessage(" Add Elevator is canceled ");
+
             return;
         }
 		numTargets = pIn->GetInteger(pOut);

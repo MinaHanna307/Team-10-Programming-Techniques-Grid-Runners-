@@ -25,10 +25,10 @@ void RollDiceAction::Execute()
 	// 1- Check if the Game is ended (Use the GetEndGame() function of pGrid), if yes, make the appropriate action
 	
 	Grid* pGrid = pManager->GetGrid();
-
+	Output* pOut = pGrid->GetOutput();
 	if (pGrid->GetEndGame())
 	{
-		pGrid->PrintErrorMessage("Game is ended. Click to continue ...");
+		pGrid->PrintErrorMessage("Game has ended. Click to continue ...");
 		return;
 	}
 
@@ -49,22 +49,22 @@ void RollDiceAction::Execute()
 		switch (diceNumber)
 		{
 		case 1:
-			pGrid->PrintErrorMessage("Dice Rolled: 1. Click to continue ...");
+			pOut->PrintMessage("Dice Rolled: 1.");
 			break;
 		case 2:
-			pGrid->PrintErrorMessage("Dice Rolled: 2. Click to continue ...");
+			pOut->PrintMessage("Dice Rolled: 2.");
 			break;
 		case 3:
-			pGrid->PrintErrorMessage("Dice Rolled: 3. Click to continue ...");
+			pOut->PrintMessage("Dice Rolled: 3.");
 			break;
 		case 4:
-			pGrid->PrintErrorMessage("Dice Rolled: 4. Click to continue ...");
+			pOut->PrintMessage("Dice Rolled: 4.");
 			break;
 		case 5: 
-			pGrid->PrintErrorMessage("Dice Rolled: 5. Click to continue ...");
+			pOut->PrintMessage("Dice Rolled: 5.");
 			break;
 		case 6:
-			pGrid->PrintErrorMessage("Dice Rolled: 3. Click to continue ...");
+			pOut->PrintMessage("Dice Rolled: 6.");
 			break;
 		}
 		Player* p = pGrid->GetCurrentPlayer();

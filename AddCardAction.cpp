@@ -77,7 +77,7 @@ void AddCardAction::ReadActionParameters()
 
 	// 2- Read a correct "cardPosition" parameter (its cell position) and set its data member, of course you have to use AddCardAction::getValidCell()
 		pOut->PrintMessage("Select a Cell");
-		CellPosition pos (-1,-1); //Getting the Cellposition from users click
+		CellPosition pos ; //Getting the Cellposition from users click
 		
 		AddCardAction::getValidCell(pos);
 	
@@ -85,19 +85,25 @@ void AddCardAction::ReadActionParameters()
 		if (pos.IsValidCell()) { //Checking if the cell is correct (in case Cancel is chosen)
 			cardPosition = pos;
 			pOut->PrintMessage("Enter Card Number");
-			int check = pIn->GetInteger(pOut);
-			if (check > 0 && check < 14) cardNumber = check;
-			else
+			bool valid = false;
+			while (!valid)
 			{
-				bool valid = true;
-				while (valid) {
-					pOut->PrintMessage("Enter a valid number 1:13");
-					int check2 = pIn->GetInteger(pOut);
-					if (check2 > 0 && check2 < 14) {
-						cardNumber = check2;
-						valid = false;
-					}
+				ActionType actType = pIn->GetUserAction();
+				if (actType == CANCEL)
+				{
+					CancelAction();
+					pGrid->PrintErrorMessage(" Add Elevator is canceled ");
+
+					return;
 				}
+				cardNumber = pIn->GetInteger(pOut);
+				if (cardNumber < 1 || cardNumber > 6)
+				{
+					pGrid->PrintErrorMessage("Error: Card number must be between 1 and 6! Enter a valid number Or Cancel the action by pressing the Cancel Icon ...");
+					continue;
+				}
+
+				valid = true;
 			}
 		}
 	// 4- Clear status bar

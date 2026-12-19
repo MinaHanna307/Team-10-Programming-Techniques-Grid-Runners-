@@ -69,7 +69,7 @@ void DeleteGameObjectAction::Execute()
 		if (elevatorCheck) {
 			Cell** MTE = elevatorCheck->getTargetElevatorsCells(); //MTE --> Main Target Elevator cells
 			int main_elev_num = elevatorCheck->getActualNumofConnectedElevators();
-			for (int i = 0; i < main_elev_num; i++)
+			for (int i = 0; i < main_elev_num; i++) //Disconnecting every target elevator from the deleted one 
 			{
 				Elevator* conn_elev = MTE[i]->HasElevator();
 				if (conn_elev)
@@ -78,9 +78,9 @@ void DeleteGameObjectAction::Execute()
 					Cell** CTE = conn_elev->getTargetElevatorsCells(); //CTE --> Connected Target Elevator cells
 					for (int j = 0; j < conn_elev_num; j++)
 					{
-						if (elevatorCheck == CTE[j]->HasElevator())
+						if (elevatorCheck == CTE[j]->HasElevator()) 
 						{
-
+							//Sorting the target elevator cell array
 							CTE[j] = CTE[conn_elev_num - 1];
 							CTE[conn_elev_num - 1] = nullptr;
 							conn_elev->setActualNumofConnectedElevators(conn_elev_num - 1);
@@ -93,7 +93,7 @@ void DeleteGameObjectAction::Execute()
 			}
 
 			elevatorCheck->setActualNumofConnectedElevators(main_elev_num - 1);
-			if (elevatorCheck->getActualNumofConnectedElevators() == 0)
+			if (elevatorCheck->getActualNumofConnectedElevators() == 0) //If there are no elevators to connect to delete the elevator
 			{
 				Cell** MTE = elevatorCheck->getTargetElevatorsCells();
 				Elevator* conn_elev = MTE[0]->HasElevator();

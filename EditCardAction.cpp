@@ -10,7 +10,8 @@
 EditCardAction::EditCardAction(ApplicationManager* pApp) : Action(pApp)
 {
 	// Initializes the pManager pointer of Action with the passed pointer
-
+	cardNumber = 0;
+	cardPosition = CellPosition(-1, -1);
 }
 
 EditCardAction::~EditCardAction()
@@ -82,7 +83,7 @@ void EditCardAction::ReadActionParameters()
 	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
 
 
-	// == Here are some guideline steps (numbered below) to implement this function ==
+	
 
 	// 1- Get a Pointer to the Input / Output Interfaces
 
