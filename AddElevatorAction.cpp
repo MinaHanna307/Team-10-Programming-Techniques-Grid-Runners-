@@ -118,6 +118,11 @@ void AddElevatorAction::ReadActionParameters()
         pOut->PrintMessage("Click on Target Exit Elevator #" + to_string(i + 1) + "...");
         CellPosition targetPos;
         getValidCell(targetPos,true);
+        if (prevTarget(targetPos, i)) {
+            pGrid->PrintErrorMessage("Target Elevator Cannot be put on a previous target");
+            i--;
+            continue;
+        }
         targetPositions[i]=targetPos;
     }
 
@@ -162,4 +167,16 @@ void AddElevatorAction::CancelAction()
 {
 	startPos = CellPosition(-1, -1);
     return;
+}
+
+bool AddElevatorAction::prevTarget(CellPosition pos, int num)
+{
+    int posNum = pos.GetCellNum();
+    for (int i = 0; i < num; i++) {
+        int prevPos = targetPositions[i].GetCellNum();
+        if (posNum == prevPos) {
+            return true;
+        }
+    }
+    return false;
 }
