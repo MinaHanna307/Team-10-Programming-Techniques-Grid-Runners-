@@ -174,8 +174,6 @@ Opening a grid uses a **two-pass load** so all `Elevator` instances exist before
 
 * `*.h` / `*.cpp` — `Input`, `Output`, `CellPosition`, `Cell`, `Grid`, `Player`, `GameObject`, `Elevator`, `Card`, `Action`, derived cards/actions, and `ApplicationManager`.
 
-* `ID.txt` — Team metadata (names, IDs, email).
-
 * Sample Grids — At least three saved `.txt` grid files paired with matching GUI screenshots.
 
 ## Building & Running
