@@ -65,8 +65,8 @@ struct UI_Info	// User Interface Info
 	color PlayerInfoColor;		// Players' Info color (toolbar right)
 
 	color CellColor_HasCard;	// Cell color if it has a program card
-	color CellColor_NoCard;		// Cell color if empty
-
+	color CellColor_NoCard1;		// Cell color if empty
+	color CellColor_NoCard2;
 	color ToolBarColor;			// Toolbar background color
 	color StatusBarColor;		// Statusbar background color
 

@@ -236,6 +236,7 @@
     <ClInclude Include="Grid.h" />
     <ClInclude Include="Input.h" />
     <ClInclude Include="InputDiceValue.h" />
+    <ClInclude Include="miniaudio.h" />
     <ClInclude Include="NewGame.h" />
     <ClInclude Include="OpenGridAction.h" />
     <ClInclude Include="Output.h" />
