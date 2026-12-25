@@ -21,7 +21,7 @@ Output::Output()
 	UI.MsgColor = WHITE;
 	UI.PlayerInfoColor = LIGHTBLUE;
 
-	UI.ToolBarColor = DARKSLATEGRAY;
+	UI.ToolBarColor = SADDLEBROWN;
 	UI.StatusBarColor = SADDLEBROWN; 
 
 	UI.GridLineColor = LIMEGREEN;
@@ -32,9 +32,9 @@ Output::Output()
 	UI.CellNumFont = 12;
 	UI.CellNumColor = WHITESMOKE;
 
-	UI.CellColor_HasCard = WHITESMOKE;
+	UI.CellColor_HasCard = KHAKI;
 	UI.CardNumFont = 24;
-	UI.CardNumColor = DARKKHAKI;
+	UI.CardNumColor = FORESTGREEN;
 
 	
 
