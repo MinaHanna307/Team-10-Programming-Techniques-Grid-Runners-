@@ -18,17 +18,19 @@ Output::Output()
 	UI.CellHeight = (UI.height - UI.ToolBarHeight - UI.StatusBarHeight) / NumVerticalCells;
 
 	
-	UI.MsgColor = GOLD;
+	UI.MsgColor = WHITE;
 	UI.PlayerInfoColor = LIGHTBLUE;
 
-	UI.ToolBarColor = BLACK;
-	UI.StatusBarColor = DARKSLATEGRAY; 
+	UI.ToolBarColor = DARKSLATEGRAY;
+	UI.StatusBarColor = SADDLEBROWN; 
 
-	UI.GridLineColor = WHITESMOKE;
+	UI.GridLineColor = LIMEGREEN;
 
-	UI.CellColor_NoCard = BLACK;
+	UI.CellColor_NoCard1 = LIMEGREEN;
+	UI.CellColor_NoCard2 = FORESTGREEN;
+
 	UI.CellNumFont = 12;
-	UI.CellNumColor = MEDIUMSLATEBLUE;
+	UI.CellNumColor = WHITESMOKE;
 
 	UI.CellColor_HasCard = WHITESMOKE;
 	UI.CardNumFont = 24;
@@ -124,8 +126,8 @@ void Output::CreateDesignModeToolBar() const
 
 	string MenuItemImages[DESIGN_ITM_COUNT];
 	
-	MenuItemImages[ITM_EXIT_DESIGN] = "images\\Menu_Exit.jpg";//Adding every Image to the array
-	MenuItemImages[ITM_ELEVATOR] = "images\\Menu_Elevator.jpg";
+	MenuItemImages[ITM_EXIT_DESIGN] = "images\\exit_icon.jpg";//Adding every Image to the array
+	MenuItemImages[ITM_ELEVATOR] = "images\\add_portal.jpg";
 	MenuItemImages[ITM_SAVE_GRID] = "images\\Menu_SaveGrid.jpg";
 	MenuItemImages[ITM_LOAD_GRID] = "images\\Menu_LoadGrid.jpg";
 	MenuItemImages[ITM_CARD] = "images\\Menu_Card.jpg";
@@ -149,11 +151,11 @@ void Output::CreatePlayModeToolBar() const
 
 	string MenuItemImages[PLAY_ITM_COUNT];
 	
-	MenuItemImages[ITM_EXIT_PLAY] = "images\\Menu_Exit.jpg";
-	MenuItemImages[ITM_SWITCH_TO_DESIGN_MODE] = "images\\Menu_SwitchToGrid.jpg"; //Add every image to the array
-	MenuItemImages[ITM_DICE] = "images\\Menu_Dice.jpg";
-	MenuItemImages[ITM_INPUT_DICE_VALUE] = "images\\Menu_Input_Dice.jpg";
-	MenuItemImages[ITM_NEW_GAME] = "images\\Menu_New_Game.jpg";
+	MenuItemImages[ITM_EXIT_PLAY] = "images\\exit_icon.jpg";
+	MenuItemImages[ITM_SWITCH_TO_DESIGN_MODE] = "images\\To_Design.jpg"; //Add every image to the array
+	MenuItemImages[ITM_DICE] = "images\\dice_icon.jpg";
+	MenuItemImages[ITM_INPUT_DICE_VALUE] = "images\\enter_dice_icon.jpg";
+	MenuItemImages[ITM_NEW_GAME] = "images\\play_add_icon.jpg";
 
 	for(int i = 0; i < PLAY_ITM_COUNT; i++)
 		pWind->DrawImage(MenuItemImages[i], i * UI.MenuItemWidth, 0, UI.MenuItemWidth, UI.ToolBarHeight); 
@@ -172,8 +174,8 @@ void Output::PrintMessage(string msg) const
 void Output::PrintPlayersInfo(int PIndex, int coins, int steps, int turn)
 {
 	if (PIndex == 0) {
-		pWind->SetBrush(BLACK);
-		pWind->SetPen(BLACK);
+		pWind->SetBrush(UI.ToolBarColor);
+		pWind->SetPen(UI.ToolBarColor);
 		pWind->DrawRectangle(UI.width - 500, 0, UI.width, 52);
 	}
 	if (PIndex == turn)
@@ -197,8 +199,8 @@ void Output::PrintPlayersInfo(int PIndex, int coins, int steps, int turn)
 
 void Output::printWinner(int PIndex)
 {
-	pWind->SetBrush(BLACK);
-	pWind->SetPen(BLACK);
+	pWind->SetBrush(UI.ToolBarColor);
+	pWind->SetPen(UI.ToolBarColor);
 	pWind->DrawRectangle(UI.width - 500, 0, UI.width, 52);
 	pWind->SetPen(UI.PlayerColors[PIndex]);
 	pWind->DrawRectangle((UI.width/2) - 200, (UI.height / 2) - 200, (UI.width / 2) + 200, (UI.height / 2) + 200);
@@ -210,15 +212,21 @@ void Output::printWinner(int PIndex)
 	pWind->DrawString((UI.width / 2) - 125, (UI.height / 2) + 134, Winner);
 }
 
-void Output::DrawCell(const CellPosition & cellPos, int cardNum) const
+void Output::DrawCell(const CellPosition& cellPos, int cardNum) const
 {
 	int cellNum = cellPos.GetCellNum();
 	int cellStartX = GetCellStartX(cellPos);
 	int cellStartY = GetCellStartY(cellPos);
 
 	pWind->SetPen(UI.GridLineColor, 1);
-	if (cardNum == -1 || cellNum== 1 || cellNum == 99)
-		pWind->SetBrush(UI.CellColor_NoCard);
+	if (cardNum == -1 || cellNum == 1 || cellNum == 99)
+	{
+		if (cellNum % 2)
+			pWind->SetBrush(UI.CellColor_NoCard1);
+		else
+			pWind->SetBrush(UI.CellColor_NoCard2);
+	}
+
 	else
 		pWind->SetBrush(UI.CellColor_HasCard);
 
@@ -259,7 +267,25 @@ void Output::DrawElevator(const CellPosition & elevCell) const
 	if (y < 8 && y > 0 ) {    //Elevator can't be on row 0 and 8
 		int sx = GetCellStartX(elevCell);  //The cell's x and y
 		int sy= GetCellStartY(elevCell);
-		pWind->DrawImage("images\\Menu_Elevator.jpg", sx, sy, UI.CellWidth, UI.CellHeight);
+		int cellNum = elevCell.GetCellNum();
+		int cellStartX = GetCellStartX(elevCell);
+		int cellStartY = GetCellStartY(elevCell);
+		if(cellNum % 2)
+		pWind->DrawImage("images\\portal_light_tile.jpg", sx, sy, UI.CellWidth, UI.CellHeight);
+		else 
+			pWind->DrawImage("images\\portal_dark_tile.jpg", sx, sy, UI.CellWidth, UI.CellHeight);
+
+	pWind->SetPen(UI.CellNumColor);
+	pWind->SetFont(UI.CellNumFont, BOLD, BY_NAME, "Consolas");
+
+	int w = 0, h = 0;
+	pWind->GetIntegerSize(w, h, cellNum);
+
+	int x = cellStartX + (UI.CellWidth - w - 3);
+	int y = cellStartY + (UI.CellHeight - h - 3);
+
+	pWind->DrawInteger(x, y, cellNum);
+
 	}
 }
 

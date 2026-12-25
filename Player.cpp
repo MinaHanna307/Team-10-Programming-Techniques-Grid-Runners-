@@ -95,9 +95,12 @@ void Player::Draw(Output* pOut) const
 
 void Player::ClearDrawing(Output* pOut) const
 {
-	color cellColor = pCell->HasCard() ? UI.CellColor_HasCard : UI.CellColor_NoCard;
-	
-	
+	color cellColor;
+	if(pCell->GetCellPosition().GetCellNum() % 2)
+	cellColor = pCell->HasCard() ? UI.CellColor_HasCard : UI.CellColor_NoCard1;
+	else  
+	cellColor = pCell->HasCard() ? UI.CellColor_HasCard : UI.CellColor_NoCard2;
+
 	///TODO: use the appropriate output function to draw the player with "cellColor" (to clear it)
 		pOut->DrawPlayer(pCell->GetCellPosition(), playerNum, cellColor);
 }
