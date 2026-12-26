@@ -1,6 +1,6 @@
 #include "CardFour.h"
 
-CardFour::CardFour(const CellPosition& pos) : Card(pos)
+CardFour::CardFour(const CellPosition& pos, bool copy) : Card(pos, copy)
 {
 
 }
@@ -15,13 +15,7 @@ void CardFour::Apply(Grid* pGrid, Player* pPlayer)
 
     int temp =pGrid->GetCurrentPlayernum();
     pGrid->SetCurrentPlayernum(temp - 1);
-   /* int temp_turn = pGrid->GetCurrentPlayer()->GetTurnCount();        //Set the player turn count the same as before to make his wallet recharges
-    pGrid->GetCurrentPlayer()->SetTurnCount(temp_turn-1);               // in the same time as the other players
-    if (pGrid->GetCurrentPlayer()->GetTurnCount()== -1) {               // I don't know if we should implement this or not    
-        pGrid->GetCurrentPlayer()->SetTurnCount(3);                 
-        int temp_wall =pGrid->GetCurrentPlayer()->GetWallet();
-        pGrid->GetCurrentPlayer()->SetWallet(temp_wall-100);
-    }*/                                                                 //
+                                                                 //
     pGrid->PrintErrorMessage("Card 4 executed: Player is granted another turn ");
 }
 void CardFour::Draw(Output* pOut) const {
@@ -41,3 +35,7 @@ int CardFour::getCardNum() const
 {
     return 4;
 }
+int CardFour::GetCardParameters() const
+{
+    return -1;
+};

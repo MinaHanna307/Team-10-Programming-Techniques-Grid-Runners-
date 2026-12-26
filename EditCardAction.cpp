@@ -133,23 +133,23 @@ void EditCardAction::Execute()
 		{
 		case 1:
 			pGrid->RemoveObjectFromCell(cardPosition);
-			pCard = new CardOne(cardPosition);
+			pCard = new CardOne(cardPosition,false);
 			break;
 
 			// A- Edit the remaining cases
 		case 2:
 			pGrid->RemoveObjectFromCell(cardPosition);
-			pCard = new CardTwo(cardPosition);
+			pCard = new CardTwo(cardPosition, false);
 			break;
 		case 5:
 			pGrid->RemoveObjectFromCell(cardPosition);
-			pCard = new CardFive(cardPosition);
+			pCard = new CardFive(cardPosition, false);
 			break;
 
 			
 		case 6:
 			pGrid->RemoveObjectFromCell(cardPosition);
-			pCard = new CardSix(cardPosition);
+			pCard = new CardSix(cardPosition, false);
 			break;
 		default: 
 			return;

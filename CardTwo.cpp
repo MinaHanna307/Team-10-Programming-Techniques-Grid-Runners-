@@ -1,6 +1,6 @@
 #include "CardTwo.h"
 
-CardTwo::CardTwo(const CellPosition& pos) : Card(pos), walletAmount(0)
+CardTwo::CardTwo(const CellPosition& pos, bool copy) : Card(pos, copy), walletAmount(0)
 {
 
 }
@@ -13,20 +13,24 @@ void CardTwo::ReadCardParameters(Grid* pGrid)
 {
     Input* pIn = pGrid->GetInput();
     Output* pOut = pGrid->GetOutput();
-
-    pOut->PrintMessage("New CardTwo: Enter amount of coins to add to landing player...");
-    walletAmount = pIn->GetInteger(pOut);
-
-    while (walletAmount <= 0 )
-    {
-        pOut->PrintMessage("Invalid amount! Enter a positive integer value...");
+    if (!copied) {
+        pOut->PrintMessage("New CardTwo: Enter amount of coins to add to landing player...");
         walletAmount = pIn->GetInteger(pOut);
+
+        while (walletAmount <= 0)
+        {
+            pOut->PrintMessage("Invalid amount! Enter a positive integer value...");
+            walletAmount = pIn->GetInteger(pOut);
+        }
+
+        while (walletAmount > 100)
+        {
+            pOut->PrintMessage("Max amount! Enter a value less than 100...");
+            walletAmount = pIn->GetInteger(pOut);
+        }
     }
-    
-    while (walletAmount > 100)
-    {
-        pOut->PrintMessage("Max amount! Enter a value less than 100...");
-        walletAmount = pIn->GetInteger(pOut);
+    else {
+        walletAmount = CopyAction::GetCardValue();
     }
     pOut->ClearStatusBar();
 }
@@ -54,3 +58,7 @@ int CardTwo::getCardNum() const
 {
     return 2;
 }
+int CardTwo::GetCardParameters() const 
+{
+    return walletAmount;
+};

@@ -1,6 +1,6 @@
 #include "CardThree.h"
 
-CardThree::CardThree(const CellPosition& pos) : Card(pos)
+CardThree::CardThree(const CellPosition& pos, bool copy) : Card(pos, copy)
 {
 
 }
@@ -37,3 +37,7 @@ int CardThree::getCardNum() const
 {
     return 3;
 }
+int CardThree::GetCardParameters() const
+{
+    return -1;
+};

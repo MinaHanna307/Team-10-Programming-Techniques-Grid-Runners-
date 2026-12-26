@@ -7,7 +7,7 @@ class AddCardAction : public Action
 	// [Action Parameters]
 	int cardNumber;            // 1- the card number
 	CellPosition cardPosition; // 2- cell position of the card
-
+	bool val = false;
 	// Note: These parameters should be read in ReadActionParameters()
 	
 public:

@@ -126,24 +126,23 @@ void AddCardAction::Execute()
 	switch (cardNumber)
 	{
 	case 1:
-		pCard = new CardOne(cardPosition);
+		pCard = new CardOne(cardPosition,false);
 		break;
-
 		// A- Add the remaining cases
 	case 2:	
-		pCard = new CardTwo(cardPosition);
+		pCard = new CardTwo(cardPosition, false);
 		break;
 	case 3:
-		pCard = new CardThree(cardPosition);
+		pCard = new CardThree(cardPosition, false);
 		break;
 	case 4:
-		pCard = new CardFour(cardPosition);
+		pCard = new CardFour(cardPosition, false);
 		break;
 	case 5:
-		pCard = new CardFive(cardPosition);
+		pCard = new CardFive(cardPosition, false);
 		break;
 	case 6:
-		pCard = new CardSix(cardPosition);
+		pCard = new CardSix(cardPosition, false);
 		break;
 	}
 

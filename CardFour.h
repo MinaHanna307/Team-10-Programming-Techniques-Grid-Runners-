@@ -8,7 +8,7 @@ class CardFour : public Card
 
 
 public:
-    CardFour(const CellPosition& pos);
+    CardFour(const CellPosition& pos, bool copy);
     virtual ~CardFour();
 
     virtual void ReadCardParameters(Grid* pGrid) override;
@@ -17,5 +17,7 @@ public:
     virtual void Save(ofstream& OutFile) override;
     virtual void Load(ifstream& InFile) override;
     virtual int getCardNum() const;
+    virtual int GetCardParameters() const override;
+
 
 };

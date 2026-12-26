@@ -8,7 +8,7 @@ class CardThree : public Card
    
 
 public:
-    CardThree(const CellPosition& pos);
+    CardThree(const CellPosition& pos, bool copy);
     virtual ~CardThree();
 
     virtual void ReadCardParameters(Grid* pGrid) override;
@@ -17,5 +17,7 @@ public:
     virtual void Save(ofstream& OutFile) override;
     virtual void Load(ifstream& InFile) override;
     virtual int getCardNum() const;
+    virtual int GetCardParameters() const override;
+
 
 };

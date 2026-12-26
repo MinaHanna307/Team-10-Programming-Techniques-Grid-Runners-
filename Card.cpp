@@ -2,9 +2,9 @@
 
 int Card::CardCounter = 0; // Initialize the static counter
 
-Card::Card(const CellPosition & pos) : GameObject(pos)
+Card::Card(const CellPosition & pos,bool copy) : GameObject(pos),copied(copy)
 {
-    CardCounter++;
+    CardCounter++;   
 }
 
 Card::~Card()

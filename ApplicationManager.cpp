@@ -13,6 +13,10 @@
 #include "EditCardAction.h"
 #include "InputDiceValue.h"
 #include "NewGame.h"
+#include "CopyAction.h"
+#include "PasteAction.h"
+#include "CutAction.h"
+
 ApplicationManager::ApplicationManager()
 {
     pOut = new Output();
@@ -88,16 +92,16 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		break;
 
 	case COPY:
-		pOut->PrintMessage("Action: COPY selected.");
+        pAct = new CopyAction(this);
         break;
 
 	case CUT:
-		pOut->PrintMessage("Action: CUT selected.");
-		break;
+        pAct = new CutAction(this);
+        break;
 
 	case PASTE:
-		pOut->PrintMessage("Action: PASTE selected.");
-		break;
+        pAct = new PasteAction(this);
+        break;
 
     case ADD_ELEVATOR:
         pAct = new AddElevatorAction(this);

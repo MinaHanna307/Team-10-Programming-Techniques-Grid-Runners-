@@ -1,6 +1,6 @@
 #include "CardSix.h"
 
-CardSix::CardSix(const CellPosition& pos) : Card(pos)
+CardSix::CardSix(const CellPosition& pos, bool copy) : Card(pos, copy)
 {
     CardSix::stepCount = 0;
 }
@@ -35,7 +35,7 @@ void CardSix::Load(ifstream& InFile) {
 void CardSix::ReadCardParameters(Grid* pGrid) {
     Input* pIn = pGrid->GetInput();
     Output* pOut = pGrid->GetOutput();
-
+    if(!copied){
     pOut->PrintMessage("New CardSix: Enter amount of steps to move the landing player backward...");
     int pos = position.GetCellNum();
     do {
@@ -48,7 +48,10 @@ void CardSix::ReadCardParameters(Grid* pGrid) {
         pOut->PrintMessage("Invalid amount! Enter a positive integer value that doesn't move the player off the grid...");
         stepCount = pIn->GetInteger(pOut);
     } while (stepCount <= 0 || (pos - stepCount) <= 0);
-
+}
+else {
+        stepCount = CopyAction::GetCardValue();
+    }
     pOut->ClearStatusBar();
 }
 
@@ -60,3 +63,7 @@ int CardSix::getCardNum() const
 {
     return 6;
 }
+int CardSix::GetCardParameters() const
+{
+    return stepCount;
+};

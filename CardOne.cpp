@@ -1,6 +1,6 @@
 #include "CardOne.h"
 
-CardOne::CardOne(const CellPosition & pos) : Card(pos), walletAmount(0)
+CardOne::CardOne(const CellPosition & pos,bool copy) : Card(pos,copy), walletAmount(0)
 {
   
 }
@@ -13,16 +13,19 @@ void CardOne::ReadCardParameters(Grid * pGrid)
 {
     Input* pIn = pGrid->GetInput();
     Output* pOut = pGrid->GetOutput();
-
-    pOut->PrintMessage("New CardOne: Enter amount of coins to deduct from landing player...");
-    walletAmount = pIn->GetInteger(pOut);
-
-    while (walletAmount <= 0)
-    {
-        pOut->PrintMessage("Invalid amount! Enter a positive integer value...");
+    if (!copied) {
+        pOut->PrintMessage("New CardOne: Enter amount of coins to deduct from landing player...");
         walletAmount = pIn->GetInteger(pOut);
-    }
 
+        while (walletAmount <= 0)
+        {
+            pOut->PrintMessage("Invalid amount! Enter a positive integer value...");
+            walletAmount = pIn->GetInteger(pOut);
+        }
+    }
+    else {
+        walletAmount = CopyAction::GetCardValue();
+    }
     pOut->ClearStatusBar();
 }
 
@@ -49,3 +52,7 @@ int CardOne::getCardNum() const
 {
     return 1;
 }
+int CardOne::GetCardParameters() const
+{
+    return walletAmount;
+};

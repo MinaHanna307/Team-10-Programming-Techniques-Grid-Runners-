@@ -64,32 +64,32 @@ void OpenGridAction::Execute() {
 		GameObject* card;
 		switch (CardNum) {
 		case 1:
-			card = new CardOne(pos);
+			card = new CardOne(pos,false);
 			card->Load(InFile);
 			pGrid->AddObjectToCell(card);
 			break;
 		case 2:
-			card = new CardTwo(pos);
+			card = new CardTwo(pos,false);
 			card->Load(InFile);
 			pGrid->AddObjectToCell(card);
 			break;
 		case 3:
-			card = new CardThree(pos);
+			card = new CardThree(pos, false);
 			card->Load(InFile);
 			pGrid->AddObjectToCell(card);
 			break;
 		case 4:
-			card = new CardFour(pos);
+			card = new CardFour(pos, false);
 			card->Load(InFile);
 			pGrid->AddObjectToCell(card);
 			break;
 		case 5:
-			card = new CardFive(pos);
+			card = new CardFive(pos, false);
 			card->Load(InFile);
 			pGrid->AddObjectToCell(card);
 			break;
 		case 6:
-			card = new CardSix(pos);
+			card = new CardSix(pos, false);
 			card->Load(InFile);
 			pGrid->AddObjectToCell(card);
 			break;

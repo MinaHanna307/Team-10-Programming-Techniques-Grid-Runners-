@@ -8,7 +8,7 @@ class CardTwo : public Card
     int walletAmount; // Amount of coins to decrease
 
 public:
-    CardTwo(const CellPosition& pos);
+    CardTwo(const CellPosition& pos, bool copy);
     virtual ~CardTwo();
 
     virtual void ReadCardParameters(Grid* pGrid) override;
@@ -17,5 +17,7 @@ public:
     virtual void Save(ofstream& OutFile) override;
     virtual void Load(ifstream& InFile) override;
     virtual int getCardNum() const;
+    virtual int GetCardParameters() const override;
+
 
 };

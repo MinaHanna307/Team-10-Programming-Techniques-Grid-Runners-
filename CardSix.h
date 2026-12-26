@@ -6,7 +6,7 @@ class CardSix : public Card
 {
 	int stepCount;
 public:
-	CardSix(const CellPosition& pos);
+	CardSix(const CellPosition& pos, bool copy);
 	virtual ~CardSix();
 	virtual void Draw(Output* pOut) const;
 	virtual void Apply(Grid* pGrid, Player* pPlayer);
@@ -15,6 +15,6 @@ public:
 	virtual void ReadCardParameters(Grid* pGrid);
 	void CancelAction();
 	virtual int getCardNum() const;
-
+	virtual int GetCardParameters() const override;
 };
 
